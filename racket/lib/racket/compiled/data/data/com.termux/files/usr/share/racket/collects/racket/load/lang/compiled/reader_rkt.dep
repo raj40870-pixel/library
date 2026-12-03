@@ -1,0 +1,1 @@
+("9.3" racket ("595b1b49cac8ca85bbab5b4170988e58eb5ffea0" "44dda58fe9c89bd2c0dea59c9f92c9565fc2ba34" . "aed40118e4064e3fda7e7d84203af995cb638e19") (collects #"racket" #"runtime-config.rkt") (collects #"s-exp" #"lang" #"reader.rkt") (collects #"syntax" #"module-reader.rkt"))

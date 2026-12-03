@@ -1,0 +1,36 @@
+{
+  "target": "git",
+  "displayName": "Git CLI (Version Control)",
+  "runtimeFolder": "git",
+  "version": "2.56.1-1",
+  "arch": "aarch64",
+  "category": "tool",
+  "minAndroidApi": 24,
+  "fileCount": 377,
+  "extractedSizeBytes": 39093322,
+  "extractedSizeMB": "37.28",
+  "symlinksCount": 208,
+  "primaryExecutable": "bin/git",
+  "testCommand": "git --version",
+  "compileCommand": null,
+  "runCommand": "git status",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libcurl",
+    "libexpat",
+    "libiconv",
+    "openssl",
+    "pcre2",
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/git-2.56.1-1-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s git",
+  "description": "Git distributed version control system for GitHub repositories.",
+  "status": "stable",
+  "verified": true
+}

@@ -1,0 +1,1 @@
+("9.3" racket ("720e28ab87d67c91cecf5b333ccbadfd0bbff470" "7560ff41f9246d0e596abef5bdaf5441a9932341" . "c23738be72f6fe6f4eebe850cfbfe3f510217e37") (collects #"racket" #"base.rkt") (collects #"racket" #"contract" #"base.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"syntax" #"private" #"modcollapse-noctc.rkt"))

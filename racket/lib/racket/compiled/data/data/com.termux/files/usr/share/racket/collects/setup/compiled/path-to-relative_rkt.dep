@@ -1,0 +1,1 @@
+("9.3" racket ("d5a0827d8065d06d220121dc6c58680cf612853e" "a4af0f4c3b8caa3b6f6da8b30417c42fa4c764f0" . "e41ddb1be516a2d85cc3dfbd42c2897bd3f6dfd3") (collects #"pkg" #"path.rkt") (collects #"planet" #"config.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"setup" #"dirs.rkt") (collects #"setup" #"path-relativize.rkt"))

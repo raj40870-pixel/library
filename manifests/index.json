@@ -3,8 +3,8 @@
   "server": "TermCode Runtime Distribution Server",
   "arch": "aarch64",
   "minAndroidApi": 24,
-  "updatedAt": "2026-09-29T16:01:02.264Z",
-  "totalTargets": 14,
+  "updatedAt": "2026-12-03T09:10:15.736Z",
+  "totalTargets": 33,
   "runtimes": {
     "c": {
       "target": "c",
@@ -12,7 +12,7 @@
       "version": "21.1.8-3",
       "category": "compiled",
       "runtimeFolder": "c_cpp",
-      "sizeMB": "526.95",
+      "sizeMB": "781.76",
       "executable": "bin/clang",
       "manifestUrl": "/api/runtime/c?arch=aarch64"
     },
@@ -22,7 +22,7 @@
       "version": "21.1.8-3",
       "category": "compiled",
       "runtimeFolder": "c_cpp",
-      "sizeMB": "526.95",
+      "sizeMB": "781.76",
       "executable": "bin/clang++",
       "manifestUrl": "/api/runtime/cpp?arch=aarch64"
     },
@@ -32,7 +32,7 @@
       "version": "21.0.12",
       "category": "compiled_bytecode",
       "runtimeFolder": "java",
-      "sizeMB": "192.02",
+      "sizeMB": "327.49",
       "executable": "bin/javac",
       "manifestUrl": "/api/runtime/java?arch=aarch64"
     },
@@ -72,7 +72,7 @@
       "version": "3:1.27.1",
       "category": "compiled",
       "runtimeFolder": "go",
-      "sizeMB": "741.07",
+      "sizeMB": "995.89",
       "executable": "bin/go",
       "manifestUrl": "/api/runtime/go?arch=aarch64"
     },
@@ -82,7 +82,7 @@
       "version": "1.98.1-1",
       "category": "compiled",
       "runtimeFolder": "rust",
-      "sizeMB": "1226.07",
+      "sizeMB": "1480.89",
       "executable": "bin/rustc",
       "manifestUrl": "/api/runtime/rust?arch=aarch64"
     },
@@ -92,7 +92,7 @@
       "version": "2.4.20",
       "category": "compiled_bytecode",
       "runtimeFolder": "kotlin",
-      "sizeMB": "283.18",
+      "sizeMB": "418.65",
       "executable": "bin/kotlinc",
       "manifestUrl": "/api/runtime/kotlin?arch=aarch64"
     },
@@ -145,6 +145,196 @@
       "sizeMB": "57.79",
       "executable": "bin/python3",
       "manifestUrl": "/api/runtime/web?arch=aarch64"
+    },
+    "sqlite": {
+      "target": "sqlite",
+      "displayName": "SQLite 3 (SQL Engine)",
+      "version": "3.54.1-2",
+      "category": "database",
+      "runtimeFolder": "sqlite",
+      "sizeMB": "5.18",
+      "executable": "bin/sqlite3",
+      "manifestUrl": "/api/runtime/sqlite?arch=aarch64"
+    },
+    "postgresql": {
+      "target": "postgresql",
+      "displayName": "PostgreSQL 18 (SQL)",
+      "version": "18.7",
+      "category": "database",
+      "runtimeFolder": "postgresql",
+      "sizeMB": "81.09",
+      "executable": "bin/psql",
+      "manifestUrl": "/api/runtime/postgresql?arch=aarch64"
+    },
+    "mariadb": {
+      "target": "mariadb",
+      "displayName": "MariaDB / MySQL (SQL)",
+      "version": "2:13.1.2-1",
+      "category": "database",
+      "runtimeFolder": "mariadb",
+      "sizeMB": "206.59",
+      "executable": "bin/mariadb",
+      "manifestUrl": "/api/runtime/mariadb?arch=aarch64"
+    },
+    "git": {
+      "target": "git",
+      "displayName": "Git CLI (Version Control)",
+      "version": "2.56.1-1",
+      "category": "tool",
+      "runtimeFolder": "git",
+      "sizeMB": "37.28",
+      "executable": "bin/git",
+      "manifestUrl": "/api/runtime/git?arch=aarch64"
+    },
+    "perl": {
+      "target": "perl",
+      "displayName": "Perl 5",
+      "version": "5.44.0-1",
+      "category": "interpreted",
+      "runtimeFolder": "perl",
+      "sizeMB": "54.21",
+      "executable": "bin/perl",
+      "manifestUrl": "/api/runtime/perl?arch=aarch64"
+    },
+    "dart": {
+      "target": "dart",
+      "displayName": "Dart SDK",
+      "version": "3.14.2",
+      "category": "compiled_or_jit",
+      "runtimeFolder": "dart",
+      "sizeMB": "404.00",
+      "executable": "bin/dart",
+      "manifestUrl": "/api/runtime/dart?arch=aarch64"
+    },
+    "zig": {
+      "target": "zig",
+      "displayName": "Zig Compiler",
+      "version": "0.17.1",
+      "category": "compiled",
+      "runtimeFolder": "zig",
+      "sizeMB": "343.88",
+      "executable": "bin/zig",
+      "manifestUrl": "/api/runtime/zig?arch=aarch64"
+    },
+    "prolog": {
+      "target": "prolog",
+      "displayName": "SWI-Prolog",
+      "version": "11.1.1",
+      "category": "logic",
+      "runtimeFolder": "prolog",
+      "sizeMB": "40.33",
+      "executable": "bin/swipl",
+      "manifestUrl": "/api/runtime/prolog?arch=aarch64"
+    },
+    "nasm": {
+      "target": "nasm",
+      "displayName": "NASM Assembly",
+      "version": "3.02",
+      "category": "compiled",
+      "runtimeFolder": "nasm",
+      "sizeMB": "3.68",
+      "executable": "bin/nasm",
+      "manifestUrl": "/api/runtime/nasm?arch=aarch64"
+    },
+    "tcl": {
+      "target": "tcl",
+      "displayName": "Tcl Scripting",
+      "version": "9.1.0",
+      "category": "interpreted",
+      "runtimeFolder": "tcl",
+      "sizeMB": "5.72",
+      "executable": "bin/tclsh",
+      "manifestUrl": "/api/runtime/tcl?arch=aarch64"
+    },
+    "deno": {
+      "target": "deno",
+      "displayName": "Deno (TypeScript & JS)",
+      "version": "1:2.9.8",
+      "category": "interpreted",
+      "runtimeFolder": "deno",
+      "sizeMB": "96.22",
+      "executable": "bin/deno",
+      "manifestUrl": "/api/runtime/deno?arch=aarch64"
+    },
+    "bun": {
+      "target": "bun",
+      "displayName": "Bun (JS/TS Full-Stack)",
+      "version": "1.4.5",
+      "category": "interpreted",
+      "runtimeFolder": "bun",
+      "sizeMB": "128.81",
+      "executable": "bin/bun",
+      "manifestUrl": "/api/runtime/bun?arch=aarch64"
+    },
+    "elixir": {
+      "target": "elixir",
+      "displayName": "Elixir & Erlang",
+      "version": "1.20.5",
+      "category": "compiled_bytecode",
+      "runtimeFolder": "elixir",
+      "sizeMB": "132.79",
+      "executable": "bin/elixir",
+      "manifestUrl": "/api/runtime/elixir?arch=aarch64"
+    },
+    "groovy": {
+      "target": "groovy",
+      "displayName": "Apache Groovy (JVM)",
+      "version": "6.0.0",
+      "category": "compiled_bytecode",
+      "runtimeFolder": "groovy",
+      "sizeMB": "51.91",
+      "executable": "bin/groovy",
+      "manifestUrl": "/api/runtime/groovy?arch=aarch64"
+    },
+    "racket": {
+      "target": "racket",
+      "displayName": "Racket (Lisp / Scheme)",
+      "version": "9.3",
+      "category": "interpreted",
+      "runtimeFolder": "racket",
+      "sizeMB": "28.02",
+      "executable": "bin/racket",
+      "manifestUrl": "/api/runtime/racket?arch=aarch64"
+    },
+    "nim": {
+      "target": "nim",
+      "displayName": "Nim Compiler",
+      "version": "2.4.2-1",
+      "category": "compiled",
+      "runtimeFolder": "nim",
+      "sizeMB": "38.91",
+      "executable": "bin/nim",
+      "manifestUrl": "/api/runtime/nim?arch=aarch64"
+    },
+    "crystal": {
+      "target": "crystal",
+      "displayName": "Crystal",
+      "version": "1.22.3-2",
+      "category": "compiled",
+      "runtimeFolder": "crystal",
+      "sizeMB": "201.98",
+      "executable": "bin/crystal",
+      "manifestUrl": "/api/runtime/crystal?arch=aarch64"
+    },
+    "fortran": {
+      "target": "fortran",
+      "displayName": "LFortran (Fortran)",
+      "version": "0.69.0",
+      "category": "compiled",
+      "runtimeFolder": "fortran",
+      "sizeMB": "567.78",
+      "executable": "bin/lfortran",
+      "manifestUrl": "/api/runtime/fortran?arch=aarch64"
+    },
+    "gawk": {
+      "target": "gawk",
+      "displayName": "GNU AWK & BC",
+      "version": "5.4.2",
+      "category": "interpreted",
+      "runtimeFolder": "gawk",
+      "sizeMB": "10.18",
+      "executable": "bin/gawk",
+      "manifestUrl": "/api/runtime/gawk?arch=aarch64"
     }
   }
 }

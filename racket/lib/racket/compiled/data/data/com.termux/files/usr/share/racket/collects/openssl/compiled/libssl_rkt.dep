@@ -1,0 +1,1 @@
+("9.3" racket ("04bc582c3c93a029e18ecef691971a3d3e19e5f5" "b357b6d5d0519436814b77d20b941d8d0d73370a" . "fb60366e52142a04a7d9b5165231970472d09221") (collects #"ffi" #"unsafe.rkt") (collects #"openssl" #"libcrypto.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"racket" #"runtime-path.rkt") (collects #"setup" #"cross-system.rkt"))

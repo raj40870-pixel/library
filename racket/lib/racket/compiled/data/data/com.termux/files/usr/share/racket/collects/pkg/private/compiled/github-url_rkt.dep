@@ -1,0 +1,1 @@
+("9.3" racket ("db195f73cd479575c34440b6c0bec38b2b0b4598" "8f7e02571d027d8e412b38fd22b335cfdf83db85" . "dc808103570c1ae10756c4359be8bb97c0a80f0a") (collects #"net" #"url-string.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt"))

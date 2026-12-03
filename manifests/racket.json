@@ -1,0 +1,32 @@
+{
+  "target": "racket",
+  "displayName": "Racket (Lisp / Scheme)",
+  "runtimeFolder": "racket",
+  "version": "9.3",
+  "arch": "aarch64",
+  "category": "interpreted",
+  "minAndroidApi": 24,
+  "fileCount": 2101,
+  "extractedSizeBytes": 29382435,
+  "extractedSizeMB": "28.02",
+  "symlinksCount": 0,
+  "primaryExecutable": "bin/racket",
+  "testCommand": "racket --version",
+  "compileCommand": null,
+  "runCommand": "racket \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libffi",
+    "libiconv"
+  ],
+  "downloadUrl": "/downloads/aarch64/racket-9.3-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s racket",
+  "description": "Racket Lisp/Scheme programming language.",
+  "status": "stable",
+  "verified": true
+}

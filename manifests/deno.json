@@ -1,0 +1,33 @@
+{
+  "target": "deno",
+  "displayName": "Deno (TypeScript & JS)",
+  "runtimeFolder": "deno",
+  "version": "1:2.9.8",
+  "arch": "aarch64",
+  "category": "interpreted",
+  "minAndroidApi": 24,
+  "fileCount": 20,
+  "extractedSizeBytes": 100895583,
+  "extractedSizeMB": "96.22",
+  "symlinksCount": 4,
+  "primaryExecutable": "bin/deno",
+  "testCommand": "deno --version",
+  "compileCommand": null,
+  "runCommand": "deno run -A \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libffi",
+    "libsqlite",
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/deno-1:2.9.8-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s deno",
+  "description": "Deno runtime for JavaScript and native TypeScript.",
+  "status": "stable",
+  "verified": true
+}

@@ -18,7 +18,26 @@ const RUNTIMES = [
   { folder: 'kotlin', version: '2.4.20' },
   { folder: 'c_cpp', version: '21.1.8-3' },
   { folder: 'go', version: '3:1.27.1' },
-  { folder: 'rust', version: '1.98.1-1' }
+  { folder: 'rust', version: '1.98.1-1' },
+  { folder: 'sqlite', version: '3.54.1-2' },
+  { folder: 'postgresql', version: '18.7' },
+  { folder: 'mariadb', version: '2:13.1.2-1' },
+  { folder: 'git', version: '2.56.1-1' },
+  { folder: 'perl', version: '5.44.0-1' },
+  { folder: 'dart', version: '3.14.2' },
+  { folder: 'zig', version: '0.17.1' },
+  { folder: 'prolog', version: '11.1.1' },
+  { folder: 'nasm', version: '3.02' },
+  { folder: 'tcl', version: '9.1.0' },
+  { folder: 'deno', version: '1:2.9.8' },
+  { folder: 'bun', version: '1.4.5' },
+  { folder: 'elixir', version: '1.20.5' },
+  { folder: 'groovy', version: '6.0.0' },
+  { folder: 'racket', version: '9.3' },
+  { folder: 'nim', version: '2.4.2-1' },
+  { folder: 'crystal', version: '1.22.3-2' },
+  { folder: 'fortran', version: '0.69.0' },
+  { folder: 'gawk', version: '5.4.2' }
 ];
 
 function sanitizeVersion(ver) {

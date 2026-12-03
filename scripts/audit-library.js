@@ -114,6 +114,196 @@ const RUNTIME_METADATA = {
     description: 'Lua 5.4 lightweight, embeddable scripting language interpreter and bytecode compiler for Android aarch64.',
     upstream: 'Termux Official Packages (lua54 5.4.8-10, readline)',
     dependencies: ['readline']
+  },
+  sqlite: {
+    displayName: 'SQLite 3 (SQL Engine)',
+    targets: ['sqlite'],
+    version: '3.54.1-2',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/sqlite3'],
+    description: 'SQLite 3 embedded SQL relational database engine and interactive CLI for Android aarch64.',
+    upstream: 'Termux Official Packages (sqlite 3.54.1-2, libsqlite, readline)',
+    dependencies: ['libsqlite', 'readline', 'ncurses', 'zlib']
+  },
+  postgresql: {
+    displayName: 'PostgreSQL 18 (SQL & psql)',
+    targets: ['postgresql'],
+    version: '18.7',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/psql', 'bin/postgres', 'bin/initdb'],
+    description: 'PostgreSQL 18 relational database server and psql client for Android aarch64.',
+    upstream: 'Termux Official Packages (postgresql 18.7, libpq, openssl, icu)',
+    dependencies: ['libpq', 'libicu', 'libxml2', 'openssl', 'readline', 'zlib']
+  },
+  mariadb: {
+    displayName: 'MariaDB / MySQL (SQL)',
+    targets: ['mariadb'],
+    version: '2:13.1.2-1',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/mariadb', 'bin/mariadbd'],
+    description: 'MariaDB SQL database server and MySQL-compatible CLI client for Android aarch64.',
+    upstream: 'Termux Official Packages (mariadb 2:13.1.2-1, openssl, pcre2)',
+    dependencies: ['libc++', 'libcrypt', 'libedit', 'libxml2', 'openssl', 'pcre2', 'zlib']
+  },
+  git: {
+    displayName: 'Git CLI (Version Control)',
+    targets: ['git'],
+    version: '2.56.1-1',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/git'],
+    description: 'Git distributed version control system with HTTPS/SSH support for GitHub workflows.',
+    upstream: 'Termux Official Packages (git 2.56.1-1, libcurl, openssl, pcre2)',
+    dependencies: ['libcurl', 'libexpat', 'libiconv', 'openssl', 'pcre2', 'zlib']
+  },
+  perl: {
+    displayName: 'Perl 5',
+    targets: ['perl'],
+    version: '5.44.0-1',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/perl'],
+    description: 'Perl 5 scripting language interpreter and core modules for Android aarch64.',
+    upstream: 'Termux Official Packages (perl 5.44.0-1)',
+    dependencies: ['libandroid-utimes']
+  },
+  dart: {
+    displayName: 'Dart SDK',
+    targets: ['dart'],
+    version: '3.14.2',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/dart'],
+    description: 'Google Dart SDK compiler, analyzer, and pub package manager for Android aarch64.',
+    upstream: 'Termux Official Packages (dart 3.14.2)',
+    dependencies: []
+  },
+  zig: {
+    displayName: 'Zig Compiler',
+    targets: ['zig'],
+    version: '0.17.1',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/zig'],
+    description: 'Zig systems programming language compiler and cross-compilation toolchain.',
+    upstream: 'Termux Official Packages (zig 0.17.1)',
+    dependencies: ['resolv-conf']
+  },
+  prolog: {
+    displayName: 'SWI-Prolog',
+    targets: ['prolog'],
+    version: '11.1.1',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/swipl'],
+    description: 'SWI-Prolog logic programming environment for AI and symbolic computation.',
+    upstream: 'Termux Official Packages (swi-prolog 11.1.1, libgmp, libyaml)',
+    dependencies: ['libgmp', 'libyaml', 'libarchive', 'libedit', 'openssl', 'pcre2', 'zlib']
+  },
+  nasm: {
+    displayName: 'NASM Assembly',
+    targets: ['nasm'],
+    version: '3.02',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/nasm'],
+    description: 'Netwide Assembler (NASM) for x86/x64 assembly development and learning.',
+    upstream: 'Termux Official Packages (nasm 3.02)',
+    dependencies: ['zlib']
+  },
+  tcl: {
+    displayName: 'Tcl Scripting',
+    targets: ['tcl'],
+    version: '9.1.0',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/tclsh'],
+    description: 'Tcl 9.1 dynamic scripting language interpreter for Android aarch64.',
+    upstream: 'Termux Official Packages (tcl 9.1.0)',
+    dependencies: ['zlib']
+  },
+  deno: {
+    displayName: 'Deno (TypeScript & JS)',
+    targets: ['deno'],
+    version: '1:2.9.8',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/deno'],
+    description: 'Deno secure runtime for JavaScript and native TypeScript execution.',
+    upstream: 'Termux Official Packages (deno 1:2.9.8)',
+    dependencies: ['libffi', 'libsqlite', 'zlib']
+  },
+  bun: {
+    displayName: 'Bun (JS/TS Full-Stack)',
+    targets: ['bun'],
+    version: '1.4.5',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/bun'],
+    description: 'Bun all-in-one JavaScript/TypeScript runtime, bundler, and package manager.',
+    upstream: 'Termux Official Packages (bun 1.4.5, libicu)',
+    dependencies: ['libicu', 'libc++']
+  },
+  elixir: {
+    displayName: 'Elixir & Erlang',
+    targets: ['elixir'],
+    version: '1.20.5',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/elixir', 'bin/erl'],
+    description: 'Elixir 1.20 functional language bundled with Erlang/OTP 29 BEAM VM.',
+    upstream: 'Termux Official Packages (elixir 1.20.5, erlang 29.1.3)',
+    dependencies: ['erlang', 'libc++', 'openssl', 'ncurses', 'zlib']
+  },
+  groovy: {
+    displayName: 'Apache Groovy (JVM)',
+    targets: ['groovy'],
+    version: '6.0.0',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/groovy'],
+    description: 'Apache Groovy JVM scripting and compiled language.',
+    upstream: 'Termux Official Packages (groovy 6.0.0)',
+    dependencies: ['java']
+  },
+  racket: {
+    displayName: 'Racket (Lisp / Scheme)',
+    targets: ['racket'],
+    version: '9.3',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/racket'],
+    description: 'Racket multi-paradigm Lisp/Scheme language and compiler.',
+    upstream: 'Termux Official Packages (racket 9.3)',
+    dependencies: ['libffi', 'libiconv']
+  },
+  nim: {
+    displayName: 'Nim Compiler',
+    targets: ['nim'],
+    version: '2.4.2-1',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/nim'],
+    description: 'Nim statically typed compiled systems programming language.',
+    upstream: 'Termux Official Packages (nim 2.4.2-1)',
+    dependencies: ['openssl', 'zlib']
+  },
+  crystal: {
+    displayName: 'Crystal',
+    targets: ['crystal'],
+    version: '1.22.3-2',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/crystal'],
+    description: 'Crystal statically typed compiled language with Ruby-inspired syntax.',
+    upstream: 'Termux Official Packages (crystal 1.22.3-2, libgc, libllvm)',
+    dependencies: ['libgc', 'libgmp', 'libllvm', 'libyaml', 'openssl', 'pcre2']
+  },
+  fortran: {
+    displayName: 'LFortran (Fortran)',
+    targets: ['fortran'],
+    version: '0.69.0',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/lfortran'],
+    description: 'Modern interactive LLVM-based Fortran compiler for scientific computing.',
+    upstream: 'Termux Official Packages (lfortran 0.69.0, libllvm)',
+    dependencies: ['libc++', 'libllvm', 'zlib']
+  },
+  gawk: {
+    displayName: 'GNU AWK & BC',
+    targets: ['gawk'],
+    version: '5.4.2',
+    arch: 'aarch64',
+    primaryBinaries: ['bin/gawk', 'bin/bc'],
+    description: 'GNU AWK text-processing language and BC arbitrary-precision calculator.',
+    upstream: 'Termux Official Packages (gawk 5.4.2, bc 1.08.2-1)',
+    dependencies: ['libgmp', 'libmpfr', 'readline', 'ncurses']
   }
 };
 
@@ -181,17 +371,23 @@ function audit() {
 
     // Check symlinks
     let symlinkCount = 0;
+    const symlinkLinks = new Set();
     const symlinksFile = path.join(fullPath, 'SYMLINKS.txt');
     if (fs.existsSync(symlinksFile)) {
       const content = fs.readFileSync(symlinksFile, 'utf8');
-      symlinkCount = content.split('\n').filter(l => l.trim().length > 0).length;
+      const lines = content.split('\n').filter(l => l.trim().length > 0);
+      symlinkCount = lines.length;
+      for (const l of lines) {
+        const idx = l.indexOf(' -> ');
+        if (idx !== -1) symlinkLinks.add(l.slice(0, idx).trim());
+      }
     }
 
-    // Verify primary binaries
+    // Verify primary binaries (on disk or defined in SYMLINKS.txt)
     const verifiedBinaries = {};
     for (const bin of meta.primaryBinaries) {
       const p = path.join(fullPath, bin);
-      verifiedBinaries[bin] = fs.existsSync(p);
+      verifiedBinaries[bin] = fs.existsSync(p) || symlinkLinks.has(bin);
     }
 
     results[folderName] = {

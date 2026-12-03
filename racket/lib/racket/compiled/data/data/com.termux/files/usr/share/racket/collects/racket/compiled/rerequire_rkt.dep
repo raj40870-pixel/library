@@ -1,0 +1,1 @@
+("9.3" racket ("30858c703350e07e0182b7e855caa86eb9a01b86" "7ab06efef51350752db4a88893cee9f091634078" . "557ecd830b8ddee366414736805260b95af929be") (collects #"racket" #"base.rkt") (collects #"racket" #"path.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"syntax" #"modcode.rkt") (collects #"syntax" #"modresolve.rkt"))

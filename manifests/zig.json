@@ -1,0 +1,31 @@
+{
+  "target": "zig",
+  "displayName": "Zig Compiler",
+  "runtimeFolder": "zig",
+  "version": "0.17.1",
+  "arch": "aarch64",
+  "category": "compiled",
+  "minAndroidApi": 24,
+  "fileCount": 19523,
+  "extractedSizeBytes": 360587471,
+  "extractedSizeMB": "343.88",
+  "symlinksCount": 1,
+  "primaryExecutable": "bin/zig",
+  "testCommand": "zig version",
+  "compileCommand": "zig build-exe \"$FILE\"",
+  "runCommand": "zig run \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "resolv-conf"
+  ],
+  "downloadUrl": "/downloads/aarch64/zig-0.17.1-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s zig",
+  "description": "Zig systems programming language compiler.",
+  "status": "stable",
+  "verified": true
+}

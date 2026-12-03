@@ -1,0 +1,31 @@
+{
+  "target": "nasm",
+  "displayName": "NASM Assembly",
+  "runtimeFolder": "nasm",
+  "version": "3.02",
+  "arch": "aarch64",
+  "category": "compiled",
+  "minAndroidApi": 24,
+  "fileCount": 7,
+  "extractedSizeBytes": 3854970,
+  "extractedSizeMB": "3.68",
+  "symlinksCount": 2,
+  "primaryExecutable": "bin/nasm",
+  "testCommand": "nasm -v",
+  "compileCommand": "nasm -f elf64 \"$FILE\"",
+  "runCommand": "nasm -f elf64 \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/nasm-3.02-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s nasm",
+  "description": "Netwide Assembler (NASM).",
+  "status": "stable",
+  "verified": true
+}

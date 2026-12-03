@@ -1,0 +1,34 @@
+{
+  "target": "sqlite",
+  "displayName": "SQLite 3 (SQL Engine)",
+  "runtimeFolder": "sqlite",
+  "version": "3.54.1-2",
+  "arch": "aarch64",
+  "category": "database",
+  "minAndroidApi": 24,
+  "fileCount": 105,
+  "extractedSizeBytes": 5429680,
+  "extractedSizeMB": "5.18",
+  "symlinksCount": 55,
+  "primaryExecutable": "bin/sqlite3",
+  "testCommand": "sqlite3 --version",
+  "compileCommand": null,
+  "runCommand": "sqlite3 ExamPractice.db < \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libsqlite",
+    "readline",
+    "ncurses",
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/sqlite-3.54.1-2-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s sqlite",
+  "description": "SQLite 3 embedded SQL relational database engine and interactive CLI.",
+  "status": "stable",
+  "verified": true
+}

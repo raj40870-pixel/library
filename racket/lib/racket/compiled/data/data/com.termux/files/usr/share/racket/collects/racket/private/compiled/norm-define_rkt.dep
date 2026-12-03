@@ -1,0 +1,1 @@
+("9.3" racket ("6156b972c011512aac7ad651d81bf77aa8ef66f1" "ef50754de71e6e67b8aa5f539fc2aca2b2e43be0" . "e265617cf371a63b0e51931ffc3bf5887d1f05ac") (collects #"racket" #"private" #"core-syntax.rkt") (collects #"racket" #"private" #"qqstx.rkt") (collects #"racket" #"private" #"stx.rkt") (collects #"racket" #"private" #"stxcase-scheme.rkt"))

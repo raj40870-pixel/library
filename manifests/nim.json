@@ -1,0 +1,32 @@
+{
+  "target": "nim",
+  "displayName": "Nim Compiler",
+  "runtimeFolder": "nim",
+  "version": "2.4.2-1",
+  "arch": "aarch64",
+  "category": "compiled",
+  "minAndroidApi": 24,
+  "fileCount": 716,
+  "extractedSizeBytes": 40796714,
+  "extractedSizeMB": "38.91",
+  "symlinksCount": 11,
+  "primaryExecutable": "bin/nim",
+  "testCommand": "nim --version",
+  "compileCommand": "nim c \"$FILE\"",
+  "runCommand": "nim c -r \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "openssl",
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/nim-2.4.2-1-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s nim",
+  "description": "Nim statically typed compiled programming language.",
+  "status": "stable",
+  "verified": true
+}

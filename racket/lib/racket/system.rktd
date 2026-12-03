@@ -1,0 +1,1 @@
+#hash((arch . aarch64) (fs-change . #(supported scalable #f file-level)) (gc . 3m) (library-subpath . #"aarch64-android") (library-subpath-convention . unix) (link . static) (machine . "aarch64-android") (os . unix) (os* . android) (platform . "aarch64-android") (so-find . system) (so-mode . local) (so-suffix . #".so") (target-machine . racket) (vm . racket) (word . 64))

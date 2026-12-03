@@ -1,0 +1,31 @@
+{
+  "target": "tcl",
+  "displayName": "Tcl Scripting",
+  "runtimeFolder": "tcl",
+  "version": "9.1.0",
+  "arch": "aarch64",
+  "category": "interpreted",
+  "minAndroidApi": 24,
+  "fileCount": 306,
+  "extractedSizeBytes": 6002013,
+  "extractedSizeMB": "5.72",
+  "symlinksCount": 3,
+  "primaryExecutable": "bin/tclsh",
+  "testCommand": "echo \"puts [info patchlevel]\" | tclsh",
+  "compileCommand": null,
+  "runCommand": "tclsh \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/tcl-9.1.0-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s tcl",
+  "description": "Tcl 9.1 dynamic scripting language interpreter.",
+  "status": "stable",
+  "verified": true
+}

@@ -1,0 +1,11 @@
+{
+    "display_name": "Fortran",
+    "argv": [
+        "/data/data/com.termux/files/usr/bin/lfortran",
+        "kernel",
+        "-f",
+        "{connection_file}"
+    ],
+    "language": "fortran",
+    "interrupt_mode": "message"
+}

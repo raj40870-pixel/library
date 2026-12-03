@@ -1,0 +1,20 @@
+prefix=/data/data/com.termux/files/usr
+exec_prefix=${prefix}
+includedir=/data/data/com.termux/files/usr/include
+libdir=/data/data/com.termux/files/usr/lib
+sysconfdir=${prefix}/etc
+
+odbcversion=3
+longodbcversion=3.52
+odbcini=${sysconfdir}/odbc.ini
+odbcinstini=${sysconfdir}/odbcinst.ini
+ulen=
+build_cflags=
+
+Name: odbc (unixODBC)
+Description: unixODBC Driver Manager library
+URL: http://unixodbc.org
+Version: 2.3.14
+Cflags: -I${includedir}
+Libs: -L${libdir} -lodbc
+Libs.private: -lltdl -liconv  -lpthread

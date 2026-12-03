@@ -1,0 +1,11 @@
+bin/koch -> ../lib/nim/bin/koch
+bin/nim -> ../lib/nim/bin/nim
+bin/nimble -> ../lib/nim/bin/nimble
+bin/nimgrep -> ../lib/nim/bin/nimgrep
+bin/nimpretty -> ../lib/nim/bin/nimpretty
+bin/nimsuggest -> ../lib/nim/bin/nimsuggest
+bin/testament -> ../lib/nim/bin/testament
+lib/libcrypto.so -> libcrypto.so.3
+lib/libssl.so -> libssl.so.3
+lib/libz.so -> libz.so.1.4
+lib/libz.so.1 -> libz.so.1.4

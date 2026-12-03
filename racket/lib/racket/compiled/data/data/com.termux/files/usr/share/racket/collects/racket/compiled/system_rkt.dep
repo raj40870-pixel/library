@@ -1,0 +1,1 @@
+("9.3" racket ("775d2d5673065c1a89a6c8451af999b047895458" . "8cbd7a7ca91087f2bcf9aac9b5d700eacd701706") (collects #"racket" #"base.rkt") (collects #"racket" #"private" #"shell.rkt") (collects #"racket" #"private" #"streams.rkt") (collects #"racket" #"runtime-config.rkt"))

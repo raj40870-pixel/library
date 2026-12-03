@@ -1,0 +1,16 @@
+# tcl pkg-config source file
+
+prefix=/data/data/com.termux/files/usr
+exec_prefix=/data/data/com.termux/files/usr
+libdir=/data/data/com.termux/files/usr/lib
+includedir=/data/data/com.termux/files/usr/include
+libfile=libtcl9.1.so
+
+Name: Tool Command Language
+Description: Tcl is a powerful, easy-to-learn dynamic programming language, suitable for a wide range of uses.
+URL: https://www.tcl-lang.org/
+Version: 9.1.0
+Requires.private:  zlib >= 1.2.3
+Libs: -L${libdir} -ltcl9.1 -ltclstub
+Libs.private: -ldl -lz  -lrt -lpthread -lm
+Cflags: -I${includedir} 

@@ -1,0 +1,1 @@
+("9.3" racket ("8b328774e0bea7098f5e76ece88a1a38b11b362a" "2e1449a16d1a5e70abba814d6d2206411dd68f93" . "5d86a6e9de93f6fa9ed9998dfe4d314e2d70275a") (collects #"racket" #"base.rkt") (collects #"racket" #"contract" #"base.rkt") (collects #"racket" #"list.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"syntax" #"stx.rkt"))

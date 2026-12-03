@@ -1,0 +1,1 @@
+("9.3" racket ("7b6d58fb1bcaac9cfa0972a69d76b9381eb2c7a2" "2a2b16c063fc81ff58d4bef98c4ec4048edc0ebe" . "522b27b88550880b467209da384ffe4f761efa31") (collects #"db" #"private" #"generic" #"interfaces.rkt") (collects #"db" #"private" #"generic" #"sql-data.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"class.rkt") (collects #"racket" #"runtime-config.rkt"))

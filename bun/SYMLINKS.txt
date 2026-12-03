@@ -1,0 +1,16 @@
+bin/bunx -> bun
+lib/icu/Makefile.inc -> current/Makefile.inc
+lib/icu/current -> 79.1
+lib/icu/pkgdata.inc -> current/pkgdata.inc
+lib/libicudata.so -> libicudata.so.79.1
+lib/libicudata.so.79 -> libicudata.so.79.1
+lib/libicui18n.so -> libicui18n.so.79.1
+lib/libicui18n.so.79 -> libicui18n.so.79.1
+lib/libicuio.so -> libicuio.so.79.1
+lib/libicuio.so.79 -> libicuio.so.79.1
+lib/libicutest.so -> libicutest.so.79.1
+lib/libicutest.so.79 -> libicutest.so.79.1
+lib/libicutu.so -> libicutu.so.79.1
+lib/libicutu.so.79 -> libicutu.so.79.1
+lib/libicuuc.so -> libicuuc.so.79.1
+lib/libicuuc.so.79 -> libicuuc.so.79.1

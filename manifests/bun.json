@@ -1,0 +1,32 @@
+{
+  "target": "bun",
+  "displayName": "Bun (JS/TS Full-Stack)",
+  "runtimeFolder": "bun",
+  "version": "1.4.5",
+  "arch": "aarch64",
+  "category": "interpreted",
+  "minAndroidApi": 24,
+  "fileCount": 226,
+  "extractedSizeBytes": 135071052,
+  "extractedSizeMB": "128.81",
+  "symlinksCount": 16,
+  "primaryExecutable": "bin/bun",
+  "testCommand": "bun --version",
+  "compileCommand": null,
+  "runCommand": "bun run \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libicu",
+    "libc++"
+  ],
+  "downloadUrl": "/downloads/aarch64/bun-1.4.5-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s bun",
+  "description": "Bun fast JavaScript and TypeScript runtime and bundler.",
+  "status": "stable",
+  "verified": true
+}

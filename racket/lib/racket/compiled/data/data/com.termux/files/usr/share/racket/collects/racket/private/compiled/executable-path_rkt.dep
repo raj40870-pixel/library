@@ -1,0 +1,1 @@
+("9.3" racket ("21dfde63058858fcb80aa32a0c26a9eab02e3a08" "03796daec38ed6c398a7fcdae54384231b621b96" . "3eccb86dcedfc145efe1836aa876bbd24a4583b8") (collects #"racket" #"private" #"core-syntax.rkt") (collects #"racket" #"private" #"path-list.rkt") (collects #"racket" #"private" #"path.rkt"))

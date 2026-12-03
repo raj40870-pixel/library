@@ -1,0 +1,36 @@
+{
+  "target": "postgresql",
+  "displayName": "PostgreSQL 18 (SQL)",
+  "runtimeFolder": "postgresql",
+  "version": "18.7",
+  "arch": "aarch64",
+  "category": "database",
+  "minAndroidApi": 24,
+  "fileCount": 2056,
+  "extractedSizeBytes": 85027989,
+  "extractedSizeMB": "81.09",
+  "symlinksCount": 328,
+  "primaryExecutable": "bin/psql",
+  "testCommand": "psql --version",
+  "compileCommand": null,
+  "runCommand": "psql -f \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libpq",
+    "libicu",
+    "libxml2",
+    "openssl",
+    "readline",
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/postgresql-18.7-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s postgresql",
+  "description": "PostgreSQL 18 relational database server and psql SQL client.",
+  "status": "stable",
+  "verified": true
+}

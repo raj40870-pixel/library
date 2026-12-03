@@ -60,6 +60,25 @@ All packages below are built for **Android `aarch64` (ARM64)** and hosted global
 | **PHP** | PHP 8.5 CLI Interpreter & Modules | `8.5.1` | `php.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/php.zip) | 82.6 MB | 254.7 MB | `php -v` |
 | **Ruby** | Ruby 4.0 Interpreter, RubyGems, Bundler | `4.0.7` | `ruby.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/ruby.zip) | 28.0 MB | 71.1 MB | `ruby -v` |
 | **Lua** | Lua 5.4 Standalone Interpreter | `5.4.8-10` | `lua.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/lua.zip) | 1.0 MB | 2.2 MB | `lua -v` |
+| **SQLite 3** | SQLite 3 SQL Database Engine & CLI | `3.54.1-2` | `sqlite.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/sqlite.zip) | 2.3 MB | 5.2 MB | `sqlite3 --version` |
+| **PostgreSQL** | PostgreSQL 18 Server, `psql`, `initdb` | `18.7` | `postgresql.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/postgresql.zip) | 30.5 MB | 81.1 MB | `psql --version` |
+| **MariaDB / MySQL** | MariaDB SQL Server & `mariadb` Client | `2:13.1.2-1` | `mariadb.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/mariadb.zip) | 51.4 MB | 206.6 MB | `mariadb --version` |
+| **Git CLI** | Git Distributed VCS (`git`, `curl`, `ssh`) | `2.56.1-1` | `git.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/git.zip) | 17.2 MB | 37.3 MB | `git --version` |
+| **Perl** | Perl 5 Interpreter & Core Modules | `5.44.0-1` | `perl.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/perl.zip) | 14.8 MB | 54.2 MB | `perl -v` |
+| **Dart** | Google Dart SDK (`dart`) | `3.14.2` | `dart.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/dart.zip) | 142.7 MB | 404.0 MB | `dart --version` |
+| **Zig** | Zig Compiler & Standard Library | `0.17.1` | `zig.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/zig.zip) | 92.8 MB | 343.9 MB | `zig version` |
+| **SWI-Prolog** | SWI-Prolog (`swipl`) Logic Programming | `11.1.1` | `prolog.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/prolog.zip) | 15.2 MB | 40.3 MB | `swipl --version` |
+| **NASM Assembly** | Netwide Assembler (`nasm`) | `3.02` | `nasm.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/nasm.zip) | 0.7 MB | 3.7 MB | `nasm -v` |
+| **Tcl** | Tcl 9.1 Dynamic Scripting (`tclsh`) | `9.1.0` | `tcl.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/tcl.zip) | 2.0 MB | 5.7 MB | `tclsh` |
+| **Deno** | Deno JavaScript & Native TypeScript | `1:2.9.8` | `deno.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/deno.zip) | 40.0 MB | 96.2 MB | `deno --version` |
+| **Bun** | Bun Fast JS/TS Runtime & Bundler | `1.4.5` | `bun.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/bun.zip) | 52.5 MB | 128.8 MB | `bun --version` |
+| **Elixir & Erlang** | Elixir 1.20 + Erlang/OTP 29 BEAM VM | `1.20.5` | `elixir.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/elixir.zip) | 65.6 MB | 132.8 MB | `elixir --version` |
+| **Groovy** | Apache Groovy JVM Compiler (`groovy`) | `6.0.0` | `groovy.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/groovy.zip) | 46.8 MB | 51.9 MB | `groovy --version` |
+| **Racket** | Racket 9.3 Lisp / Scheme (`racket`) | `9.3` | `racket.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/racket.zip) | 10.2 MB | 28.0 MB | `racket --version` |
+| **Nim** | Nim Compiled Systems Language (`nim`) | `2.4.2-1` | `nim.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/nim.zip) | 14.1 MB | 38.9 MB | `nim --version` |
+| **Crystal** | Crystal Compiled Language (`crystal`) | `1.22.3-2` | `crystal.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/crystal.zip) | 62.8 MB | 202.0 MB | `crystal --version` |
+| **Fortran** | LFortran LLVM Compiler (`lfortran`) | `0.69.0` | `fortran.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/fortran.zip) | 167.4 MB | 567.8 MB | `lfortran --version` |
+| **GNU AWK & BC** | GNU AWK (`gawk`) & Precision Calculator (`bc`) | `5.4.2` | `gawk.zip` | [Download](https://github.com/raj40870-pixel/library/releases/download/v1.3.1/gawk.zip) | 3.5 MB | 10.2 MB | `gawk --version` |
 
 ---
 
@@ -77,14 +96,33 @@ You do not need to install anything manually:
 You can also install any package directly inside the app's integrated Linux terminal:
 
 ```bash
-# Install all 11 toolchains at once:
+# Install all 30 toolchains at once:
 pkg install all
 
-# Or install individual toolchains:
+# Or install individual toolchains & databases:
 pkg install python     # Python 3.14 + Pip + SQLite
 pkg install clang      # C & C++ Clang 21, GCC, G++, Make
 pkg install java       # OpenJDK 21, javac, java, jar
 pkg install nodejs     # Node.js 26, NPM, TypeScript
+pkg install sqlite     # SQLite 3 SQL engine & CLI
+pkg install postgresql # PostgreSQL 18 Server & psql
+pkg install mariadb    # MariaDB / MySQL SQL Server
+pkg install git        # Git CLI for GitHub workflows
+pkg install perl       # Perl 5 interpreter
+pkg install dart       # Dart 3.14 SDK
+pkg install zig        # Zig 0.17 compiler
+pkg install prolog     # SWI-Prolog
+pkg install nasm       # NASM Assembly
+pkg install tcl        # Tcl 9.1
+pkg install deno       # Deno TypeScript & JS
+pkg install bun        # Bun TS/JS Full-Stack
+pkg install elixir     # Elixir & Erlang/OTP
+pkg install groovy     # Apache Groovy (JVM)
+pkg install racket     # Racket (Lisp/Scheme)
+pkg install nim        # Nim compiler
+pkg install crystal    # Crystal compiler
+pkg install fortran    # LFortran compiler
+pkg install gawk       # GNU AWK & BC
 pkg install go         # Golang 1.27 compiler & stdlib
 pkg install rust       # Rustc 1.98 compiler, Cargo
 pkg install kotlin     # Kotlin 2.4 JVM compiler & kotlinc

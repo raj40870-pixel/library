@@ -1,0 +1,29 @@
+{
+  "target": "dart",
+  "displayName": "Dart SDK",
+  "runtimeFolder": "dart",
+  "version": "3.14.2",
+  "arch": "aarch64",
+  "category": "compiled_or_jit",
+  "minAndroidApi": 24,
+  "fileCount": 1050,
+  "extractedSizeBytes": 423620262,
+  "extractedSizeMB": "404.00",
+  "symlinksCount": 1,
+  "primaryExecutable": "bin/dart",
+  "testCommand": "dart --version",
+  "compileCommand": "dart compile exe \"$FILE\" -o \"$OUTPUT\"",
+  "runCommand": "dart run \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [],
+  "downloadUrl": "/downloads/aarch64/dart-3.14.2-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s dart",
+  "description": "Google Dart SDK compiler and runtime.",
+  "status": "stable",
+  "verified": true
+}

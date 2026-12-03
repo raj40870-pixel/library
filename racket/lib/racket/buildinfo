@@ -1,0 +1,6 @@
+CC=aarch64-linux-android-clang
+CFLAGS=-fstack-protector-strong -Oz -isystem/data/data/com.termux/files/usr/include/c++/v1 -isystem/data/data/com.termux/files/usr/include -I/home/builder/.termux-build/racket/src/src/bc/include -I/home/builder/.termux-build/racket/build/bc -I/data/data/com.termux/files/usr/include
+OPTIONS=-DUSE_SENORA_GC
+MZOPTIONS=
+LDFLAGS=-L/data/data/com.termux/files/usr/lib -Wl,-rpath=/data/data/com.termux/files/usr/lib -Wl,--enable-new-dtags -Wl,--as-needed -Wl,-z,relro,-z,now -liconv -llog
+LIBS=-ldl -lm  -ldl -lm -lrt -rdynamic -L/data/data/com.termux/files/usr/lib -lffi

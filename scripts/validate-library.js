@@ -6,7 +6,10 @@ const MANIFESTS_DIR = path.join(ROOT_DIR, 'manifests');
 
 const REQUIRED_TARGETS = [
   'c', 'cpp', 'java', 'python', 'nodejs', 'typescript',
-  'go', 'rust', 'kotlin', 'csharp', 'php', 'ruby', 'lua', 'web'
+  'go', 'rust', 'kotlin', 'csharp', 'php', 'ruby', 'lua', 'web',
+  'sqlite', 'postgresql', 'mariadb', 'git', 'perl', 'dart', 'zig',
+  'prolog', 'nasm', 'tcl', 'deno', 'bun', 'elixir', 'groovy',
+  'racket', 'nim', 'crystal', 'fortran', 'gawk'
 ];
 
 const REQUIRED_MANIFEST_FIELDS = [
@@ -72,7 +75,13 @@ function validate() {
           errorCount++;
         } else {
           const binPath = path.join(runtimeFolder, manifest.primaryExecutable);
-          if (!fs.existsSync(binPath)) {
+          const symPath = path.join(runtimeFolder, 'SYMLINKS.txt');
+          let inSymlinks = false;
+          if (fs.existsSync(symPath)) {
+            const symLines = fs.readFileSync(symPath, 'utf8').split('\n');
+            inSymlinks = symLines.some(l => l.startsWith(manifest.primaryExecutable + ' -> '));
+          }
+          if (!fs.existsSync(binPath) && !inSymlinks) {
             console.warn(`⚠️  [WARN] Target '${target}' primary executable missing on disk: ${manifest.primaryExecutable}`);
             warnCount++;
           } else {

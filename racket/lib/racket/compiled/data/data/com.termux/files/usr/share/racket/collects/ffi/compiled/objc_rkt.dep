@@ -1,0 +1,1 @@
+("9.3" racket ("357ecfe9c78f214c3d3792aa2fc3f47907359460" "8066c1b44ccbaf1e2e99063a9c88065da8881e2a" . "2aba9cad79b713c665231c592aceb5559f89cbae") (collects #"ffi" #"unsafe" #"objc.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt"))

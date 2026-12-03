@@ -1,0 +1,1 @@
+("9.3" racket ("ffb027f39c24ddedcf0367dc092dc8e05901a039" "427d62d18c929fee2fa9d8fe32d3045d3146868d" . "297b641595411d5d006f93218969cdba83e032a2") (collects #"racket" #"base.rkt") (collects #"racket" #"promise.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"setup" #"cross-system.rkt") (collects #"setup" #"dirs.rkt"))

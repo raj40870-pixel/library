@@ -1,0 +1,31 @@
+{
+  "target": "perl",
+  "displayName": "Perl 5",
+  "runtimeFolder": "perl",
+  "version": "5.44.0-1",
+  "arch": "aarch64",
+  "category": "interpreted",
+  "minAndroidApi": 24,
+  "fileCount": 1908,
+  "extractedSizeBytes": 56838104,
+  "extractedSizeMB": "54.21",
+  "symlinksCount": 3,
+  "primaryExecutable": "bin/perl",
+  "testCommand": "perl -v",
+  "compileCommand": null,
+  "runCommand": "perl \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libandroid-utimes"
+  ],
+  "downloadUrl": "/downloads/aarch64/perl-5.44.0-1-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s perl",
+  "description": "Perl 5 scripting language interpreter.",
+  "status": "stable",
+  "verified": true
+}

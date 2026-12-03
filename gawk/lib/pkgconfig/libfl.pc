@@ -1,0 +1,8 @@
+prefix=/data/data/com.termux/files/usr
+exec_prefix=${prefix}
+libdir=/data/data/com.termux/files/usr/lib
+
+Name: libfl
+Description: Flex (the fast lexical analyzer) support library
+Version: 2.7.15
+Libs: -L${libdir} -lfl

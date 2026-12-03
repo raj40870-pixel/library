@@ -1,0 +1,1 @@
+("9.3" racket ("b178a7a0386244d2c98ae73e42178a1bddb313b8" "a76d01477251384519903ddaa16b456d4944b4c7" . "f8334557b8a9e87dfe1b07a175148e7a4d58b0c3") (collects #"info" #"main.rkt") (collects #"setup" #"infotab.rkt"))

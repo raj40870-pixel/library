@@ -1,0 +1,37 @@
+{
+  "target": "mariadb",
+  "displayName": "MariaDB / MySQL (SQL)",
+  "runtimeFolder": "mariadb",
+  "version": "2:13.1.2-1",
+  "arch": "aarch64",
+  "category": "database",
+  "minAndroidApi": 24,
+  "fileCount": 1002,
+  "extractedSizeBytes": 216628652,
+  "extractedSizeMB": "206.59",
+  "symlinksCount": 91,
+  "primaryExecutable": "bin/mariadb",
+  "testCommand": "mariadb --version",
+  "compileCommand": null,
+  "runCommand": "mariadb < \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libc++",
+    "libcrypt",
+    "libedit",
+    "libxml2",
+    "openssl",
+    "pcre2",
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/mariadb-2:13.1.2-1-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s mariadb",
+  "description": "MariaDB SQL database server and MySQL-compatible CLI client.",
+  "status": "stable",
+  "verified": true
+}

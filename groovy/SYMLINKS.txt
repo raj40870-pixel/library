@@ -1,0 +1,8 @@
+bin/grape -> ../opt/groovy/bin/grape
+bin/groovy -> ../opt/groovy/bin/groovy
+bin/groovyConsole -> ../opt/groovy/bin/groovyConsole
+bin/groovyc -> ../opt/groovy/bin/groovyc
+bin/groovydoc -> ../opt/groovy/bin/groovydoc
+bin/groovysh -> ../opt/groovy/bin/groovysh
+bin/java2groovy -> ../opt/groovy/bin/java2groovy
+bin/startGroovy -> ../opt/groovy/bin/startGroovy

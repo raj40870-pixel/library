@@ -7,7 +7,7 @@
   "category": "compiled_bytecode",
   "minAndroidApi": 24,
   "fileCount": 3787,
-  "extractedSizeBytes": 308826009,
+  "extractedSizeBytes": 308826395,
   "extractedSizeMB": "294.52",
   "symlinksCount": 257,
   "primaryExecutable": "bin/mcs",

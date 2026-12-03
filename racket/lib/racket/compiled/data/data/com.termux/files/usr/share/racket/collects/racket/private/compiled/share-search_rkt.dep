@@ -1,0 +1,1 @@
+("9.3" racket ("b80186ed6e34811495743ff16f9bd4fb44b7c4cb" "7d719702ad63006d9e4a25746dbb5cc91eb3cd05" . "4627d4c95c1dc44836e2ce6dd73def98097da39a") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"setup" #"dirs.rkt"))

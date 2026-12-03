@@ -1,0 +1,6 @@
+%% coding: utf-8
+[{release,"Erlang/OTP","29","17.1.2",
+          [{kernel,"11.0.4","%ERL_ROOT%/lib/kernel-11.0.4"},
+           {stdlib,"8.1.2","%ERL_ROOT%/lib/stdlib-8.1.2"},
+           {sasl,"4.4","%ERL_ROOT%/lib/sasl-4.4"}],
+          permanent}].

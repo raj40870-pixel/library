@@ -10,18 +10,37 @@ if [ -z "$LANG_TARGET" ]; then
     echo "Usage: curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s <language|all>"
     echo ""
     echo "Supported targets:"
-    echo "  - all      (Install ALL 11 programming language toolchains)"
-    echo "  - python   (Python 3.14 + HTML/CSS Server)"
-    echo "  - c_cpp    (C & C++ Clang, Clang++, GCC, G++, Make)"
-    echo "  - java     (OpenJDK 21, JVM, javac, java, jar)"
-    echo "  - nodejs   (Node.js, NPM, TypeScript)"
-    echo "  - go       (Golang compiler & stdlib)"
-    echo "  - rust     (Rustc compiler, Cargo)"
-    echo "  - kotlin   (Kotlin compiler - kotlinc)"
-    echo "  - csharp   (Mono C# runtime, MCS)"
-    echo "  - php      (PHP CLI Interpreter)"
-    echo "  - ruby     (Ruby Interpreter, Gem)"
-    echo "  - lua      (Lua 5.4 Interpreter)"
+    echo "  - all        (Install ALL 30 toolchains)"
+    echo "  - python     (Python 3.14 + HTML/CSS Server)"
+    echo "  - c_cpp      (C & C++ Clang, Clang++, GCC, G++, Make)"
+    echo "  - java       (OpenJDK 21, JVM, javac, java, jar)"
+    echo "  - nodejs     (Node.js, NPM, TypeScript)"
+    echo "  - go         (Golang compiler & stdlib)"
+    echo "  - rust       (Rustc compiler, Cargo)"
+    echo "  - kotlin     (Kotlin compiler - kotlinc)"
+    echo "  - csharp     (Mono C# runtime, MCS)"
+    echo "  - php        (PHP CLI Interpreter)"
+    echo "  - ruby       (Ruby Interpreter, Gem)"
+    echo "  - lua        (Lua 5.4 Interpreter)"
+    echo "  - sqlite     (SQLite 3 SQL Engine)"
+    echo "  - postgresql (PostgreSQL 18 SQL Server & psql)"
+    echo "  - mariadb    (MariaDB / MySQL SQL)"
+    echo "  - git        (Git CLI for GitHub)"
+    echo "  - perl       (Perl 5)"
+    echo "  - dart       (Dart SDK)"
+    echo "  - zig        (Zig Compiler)"
+    echo "  - prolog     (SWI-Prolog)"
+    echo "  - nasm       (NASM Assembly)"
+    echo "  - tcl        (Tcl 9.1)"
+    echo "  - deno       (Deno TS/JS)"
+    echo "  - bun        (Bun TS/JS Full-Stack)"
+    echo "  - elixir     (Elixir & Erlang)"
+    echo "  - groovy     (Apache Groovy JVM)"
+    echo "  - racket     (Racket Lisp/Scheme)"
+    echo "  - nim        (Nim Compiler)"
+    echo "  - crystal    (Crystal)"
+    echo "  - fortran    (LFortran)"
+    echo "  - gawk       (GNU AWK & BC)"
     echo "=========================================================="
     exit 1
 fi
@@ -32,6 +51,14 @@ case "$LANG_TARGET" in
     js|javascript|ts|typescript) LANG_TARGET="nodejs" ;;
     golang) LANG_TARGET="go" ;;
     mono|cs) LANG_TARGET="csharp" ;;
+    sql|sqlite3) LANG_TARGET="sqlite" ;;
+    postgres|psql) LANG_TARGET="postgresql" ;;
+    mysql) LANG_TARGET="mariadb" ;;
+    swipl|swi-prolog) LANG_TARGET="prolog" ;;
+    asm) LANG_TARGET="nasm" ;;
+    erlang|erl) LANG_TARGET="elixir" ;;
+    lfortran|f90) LANG_TARGET="fortran" ;;
+    awk|bc) LANG_TARGET="gawk" ;;
 esac
 
 DEST="${PREFIX:-/data/data/app.code.editor/files/usr}"
@@ -64,7 +91,7 @@ echo "==> Fetching package data from TermCode Library..."
 git clone --depth 1 --filter=blob:none --sparse https://github.com/raj40870-pixel/library.git "$TMP_DIR"
 cd "$TMP_DIR"
 
-ALL_DIRS="c_cpp java python nodejs go rust kotlin csharp php ruby lua"
+ALL_DIRS="c_cpp java python nodejs go rust kotlin csharp php ruby lua sqlite postgresql mariadb git perl dart zig prolog nasm tcl deno bun elixir groovy racket nim crystal fortran gawk"
 
 if [ "$LANG_TARGET" = "all" ]; then
     echo "==> Installing ALL 11 toolchains at once..."
@@ -145,7 +172,26 @@ case "$CMD" in
             php|php8) TARGET="php"; DESC="PHP 8.5 Command-Line Interpreter"; SIZE="82.0 MB"; DISK="254.7 MB" ;;
             ruby|gem) TARGET="ruby"; DESC="Ruby 4.0 Interpreter & RubyGems"; SIZE="26.5 MB"; DISK="71.1 MB" ;;
             lua|lua54) TARGET="lua"; DESC="Lua 5.4 Standalone Interpreter"; SIZE="1.0 MB"; DISK="2.2 MB" ;;
-            all) TARGET="all"; DESC="All 11 TermCode Programming Toolchains"; SIZE="1574 MB"; DISK="3847 MB" ;;
+            sql|sqlite|sqlite3) TARGET="sqlite"; DESC="SQLite 3 SQL Database Engine & CLI"; SIZE="2.3 MB"; DISK="5.2 MB" ;;
+            postgres|postgresql|psql) TARGET="postgresql"; DESC="PostgreSQL 18 SQL Server & psql"; SIZE="30.5 MB"; DISK="81.1 MB" ;;
+            mysql|mariadb) TARGET="mariadb"; DESC="MariaDB / MySQL SQL Database"; SIZE="51.4 MB"; DISK="206.6 MB" ;;
+            git) TARGET="git"; DESC="Git Distributed VCS & GitHub CLI"; SIZE="17.2 MB"; DISK="37.3 MB" ;;
+            perl) TARGET="perl"; DESC="Perl 5 Scripting Interpreter"; SIZE="14.8 MB"; DISK="54.2 MB" ;;
+            dart) TARGET="dart"; DESC="Dart 3.14 SDK"; SIZE="142.7 MB"; DISK="404.0 MB" ;;
+            zig) TARGET="zig"; DESC="Zig 0.17 Compiler"; SIZE="92.8 MB"; DISK="343.9 MB" ;;
+            prolog|swipl|swi-prolog) TARGET="prolog"; DESC="SWI-Prolog Logic Programming"; SIZE="15.2 MB"; DISK="40.3 MB" ;;
+            nasm|asm) TARGET="nasm"; DESC="NASM Assembler"; SIZE="0.7 MB"; DISK="3.7 MB" ;;
+            tcl) TARGET="tcl"; DESC="Tcl 9.1 Scripting"; SIZE="2.0 MB"; DISK="5.7 MB" ;;
+            deno) TARGET="deno"; DESC="Deno JavaScript & TypeScript"; SIZE="40.0 MB"; DISK="96.2 MB" ;;
+            bun) TARGET="bun"; DESC="Bun JS/TS Full-Stack Runtime"; SIZE="52.5 MB"; DISK="128.8 MB" ;;
+            elixir|erlang|erl) TARGET="elixir"; DESC="Elixir 1.20 & Erlang/OTP 29"; SIZE="65.6 MB"; DISK="132.8 MB" ;;
+            groovy) TARGET="groovy"; DESC="Apache Groovy JVM Compiler"; SIZE="46.8 MB"; DISK="51.9 MB" ;;
+            racket) TARGET="racket"; DESC="Racket 9.3 Lisp/Scheme"; SIZE="10.2 MB"; DISK="28.0 MB" ;;
+            nim) TARGET="nim"; DESC="Nim 2.4 Compiler"; SIZE="14.1 MB"; DISK="38.9 MB" ;;
+            crystal) TARGET="crystal"; DESC="Crystal 1.22 Compiler"; SIZE="62.8 MB"; DISK="202.0 MB" ;;
+            fortran|lfortran|f90) TARGET="fortran"; DESC="LFortran Compiler"; SIZE="167.4 MB"; DISK="567.8 MB" ;;
+            gawk|awk|bc) TARGET="gawk"; DESC="GNU AWK & BC Calculator"; SIZE="3.5 MB"; DISK="10.2 MB" ;;
+            all) TARGET="all"; DESC="All 30 TermCode Toolchains"; SIZE="2350 MB"; DISK="6400 MB" ;;
             *) DESC="TermCode Package: $TARGET"; SIZE="Unknown"; DISK="Unknown" ;;
         esac
 
@@ -189,11 +235,30 @@ case "$CMD" in
         echo "  - csharp   (Mono 6.14 C# runtime & MCS)"
         echo "  - php      (PHP 8.5 CLI interpreter)"
         echo "  - ruby     (Ruby 4.0 interpreter & Gem)"
-        echo "  - lua      (Lua 5.4 standalone interpreter)"
-        echo "  - all      (Install all 11 toolchains at once)"
+        echo "  - lua        (Lua 5.4 standalone interpreter)"
+        echo "  - sqlite     (SQLite 3 SQL engine & CLI)"
+        echo "  - postgresql (PostgreSQL 18 SQL server & psql)"
+        echo "  - mariadb    (MariaDB / MySQL SQL database)"
+        echo "  - git        (Git CLI for GitHub & repos)"
+        echo "  - perl       (Perl 5 interpreter)"
+        echo "  - dart       (Dart 3.14 SDK)"
+        echo "  - zig        (Zig 0.17 compiler)"
+        echo "  - prolog     (SWI-Prolog interpreter)"
+        echo "  - nasm       (NASM Assembler)"
+        echo "  - tcl        (Tcl 9.1 scripting)"
+        echo "  - deno       (Deno TypeScript & JS)"
+        echo "  - bun        (Bun JS/TS full-stack runtime)"
+        echo "  - elixir     (Elixir 1.20 & Erlang/OTP 29)"
+        echo "  - groovy     (Apache Groovy JVM)"
+        echo "  - racket     (Racket Lisp/Scheme)"
+        echo "  - nim        (Nim compiler)"
+        echo "  - crystal    (Crystal compiler)"
+        echo "  - fortran    (LFortran compiler)"
+        echo "  - gawk       (GNU AWK & BC)"
+        echo "  - all        (Install all 30 toolchains at once)"
         ;;
     list-all|list)
-        echo "python nodejs c_cpp java go rust kotlin csharp php ruby lua all"
+        echo "python nodejs c_cpp java go rust kotlin csharp php ruby lua sqlite postgresql mariadb git perl dart zig prolog nasm tcl deno bun elixir groovy racket nim crystal fortran gawk all"
         ;;
     update|upgrade)
         echo "TermCode repository is up to date."

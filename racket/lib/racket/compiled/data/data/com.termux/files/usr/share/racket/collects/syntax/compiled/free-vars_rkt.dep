@@ -1,0 +1,1 @@
+("9.3" racket ("b1e07c0fee869841fe48855f1b0bbbe94782b614" "9e10342f306ffe4e56c0d0f219aa87a2cb2f2d80" . "bfc23a81856c5572061cd8a9361f1eff6ae78fbc") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"syntax" #"kerncase.rkt") (collects #"syntax" #"private" #"boundmap.rkt"))

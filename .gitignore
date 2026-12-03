@@ -2,9 +2,10 @@
 node_modules/
 
 # Generated distribution archives (> 95 MB files shouldn't be tracked directly in git)
-downloads/*.tar.gz
-downloads/*.zip
-downloads/*.tar.xz
+downloads/
+*.zip
+*.tar.gz
+*.tar.xz
 
 # Logs
 *.log
@@ -22,4 +23,8 @@ Thumbs.db
 *.so
 !*.so.gz
 **/lib/modules
+
+# Oversized single binaries (>90 MB) distributed via GitHub Releases ZIPs
+zig/lib/zig/zig
+deno/bin/deno
 

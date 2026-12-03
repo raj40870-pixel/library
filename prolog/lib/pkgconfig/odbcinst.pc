@@ -1,0 +1,12 @@
+prefix=/data/data/com.termux/files/usr
+exec_prefix=${prefix}
+includedir=/data/data/com.termux/files/usr/include
+libdir=/data/data/com.termux/files/usr/lib
+
+Name: odbcinst (unixODBC)
+Description: unixODBC Configuration Library
+URL: http://unixodbc.org
+Version: 2.3.14
+Cflags: -I${includedir}
+Libs: -L${libdir} -lodbcinst
+Libs.private: -lltdl  -lpthread

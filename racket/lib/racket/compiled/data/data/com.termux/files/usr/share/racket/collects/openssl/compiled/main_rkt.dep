@@ -1,0 +1,1 @@
+("9.3" racket ("df02e92a7ce0a205026adf4b4d9c526107bdf84c" "71641ff5eec54756bb8db9f18222c6d2156de86c" . "3a53a5b08941e99e976af0dadeb09d2545dace15") (collects #"openssl" #"mzssl.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt"))

@@ -1,0 +1,36 @@
+{
+  "target": "crystal",
+  "displayName": "Crystal",
+  "runtimeFolder": "crystal",
+  "version": "1.22.3-2",
+  "arch": "aarch64",
+  "category": "compiled",
+  "minAndroidApi": 24,
+  "fileCount": 4311,
+  "extractedSizeBytes": 211789822,
+  "extractedSizeMB": "201.98",
+  "symlinksCount": 84,
+  "primaryExecutable": "bin/crystal",
+  "testCommand": "crystal --version",
+  "compileCommand": "crystal build \"$FILE\"",
+  "runCommand": "crystal run \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libgc",
+    "libgmp",
+    "libllvm",
+    "libyaml",
+    "openssl",
+    "pcre2"
+  ],
+  "downloadUrl": "/downloads/aarch64/crystal-1.22.3-2-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s crystal",
+  "description": "Crystal statically typed compiled language.",
+  "status": "stable",
+  "verified": true
+}

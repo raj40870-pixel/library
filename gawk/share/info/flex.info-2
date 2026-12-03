@@ -1,0 +1,1199 @@
+This is flex.info, produced by makeinfo version 6.8 from flex.texi.
+
+The flex manual is placed under the same licensing conditions as the
+rest of flex:
+
+   Copyright (C) 2001-2026 The Flex Project.
+
+   Copyright (C) 1990, 1997 The Regents of the University of California.
+All rights reserved.
+
+   This code is derived from software contributed to Berkeley by Vern
+Paxson.
+
+   The United States Government has rights in this work pursuant to
+contract no.  DE-AC03-76SF00098 between the United States Department of
+Energy and the University of California.
+
+   Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the
+     distribution.
+
+   Neither the name of the University nor the names of its contributors
+may be used to endorse or promote products derived from this software
+without specific prior written permission.
+
+   THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR IMPLIED
+WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+INFO-DIR-SECTION Programming
+START-INFO-DIR-ENTRY
+* flex: (flex).      Fast lexical analyzer generator (lex replacement).
+END-INFO-DIR-ENTRY
+
+
+File: flex.info,  Node: Quoted Constructs,  Next: Addresses,  Prev: Identifiers,  Up: Common Patterns
+
+A.4.3 Quoted Constructs
+-----------------------
+
+C99 String Literal
+     'L?\"([^\"\\\n]|(\\['\"?\\abfnrtv])|(\\([0123456]{1,3}))|(\\x[[:xdigit:]]+)|(\\u([[:xdigit:]]{4}))|(\\U([[:xdigit:]]{8})))*\"'
+
+C99 Comment
+     '("/*"([^*]|"*"+[^*/])*"*"+"/")|("/"(\\\n)*"/"((\\\n)|[^\n])*)'
+
+     Note that in C99, a '//'-style comment may be split across lines,
+     and, contrary to popular belief, does not include the trailing '\n'
+     character.
+
+     A better way to scan '/* */' comments is by line, rather than
+     matching possibly huge comments all at once.  This will allow you
+     to scan comments of unlimited length, as long as line breaks appear
+     at sane intervals.  This is also more efficient when used with
+     automatic line number processing.  *Note option-yylineno::.
+
+     <INITIAL>{
+         "/*"      yybegin(COMMENT);
+     }
+     <COMMENT>{
+         "*/"      yybegin(0);
+         [^*\n]+   ;
+         "*"[^/]   ;
+         \n        ;
+     }
+
+
+File: flex.info,  Node: Addresses,  Prev: Quoted Constructs,  Up: Common Patterns
+
+A.4.4 Addresses
+---------------
+
+IPv4 Address
+     dec-octet     [0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5]
+     IPv4address   {dec-octet}\.{dec-octet}\.{dec-octet}\.{dec-octet}
+
+IPv6 Address
+     h16           [0-9A-Fa-f]{1,4}
+     ls32          {h16}:{h16}|{IPv4address}
+     IPv6address   ({h16}:){6}{ls32}|
+                   ::({h16}:){5}{ls32}|
+                   ({h16})?::({h16}:){4}{ls32}|
+                   (({h16}:){0,1}{h16})?::({h16}:){3}{ls32}|
+                   (({h16}:){0,2}{h16})?::({h16}:){2}{ls32}|
+                   (({h16}:){0,3}{h16})?::{h16}:{ls32}|
+                   (({h16}:){0,4}{h16})?::{ls32}|
+                   (({h16}:){0,5}{h16})?::{h16}|
+                   (({h16}:){0,6}{h16})?::
+
+     See RFC 2373 (http://www.ietf.org/rfc/rfc2373.txt) for details.
+     Note that you have to fold the definition of 'IPv6address' into one
+     line and that it also matches the "unspecified address" "::".
+
+URI
+     '(([^:/?#]+):)?("//"([^/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?'
+
+     This pattern is nearly useless, since it allows just about any
+     character to appear in a URI, including spaces and control
+     characters.  See RFC 2396 (http://www.ietf.org/rfc/rfc2396.txt) for
+     details.
+
+
+File: flex.info,  Node: Retargeting Flex,  Next: Deprecated Interfaces,  Prev: Common Patterns,  Up: Appendices
+
+A.5 Retargeting Flex
+====================
+
+This appendix describes how to add support for a new target language to
+Flex.
+
+* Menu:
+
+* Overview::
+* Getting Started::
+* Development Steps::
+* Translation Guidelines::
+
+
+File: flex.info,  Node: Overview,  Next: Getting Started,  Up: Retargeting Flex
+
+A.5.1 Overview
+--------------
+
+The Flex code has been factored to isolate knowledge of the specifics of
+each target language from the logic for building the lexer
+state/transition tables.  Code in the target language is generated via
+m4 expansion of macros in a skeleton.  All knowledge of the target
+language is isolated in that skeleton; with only one exception,
+everything Flex contributes to the output stream is m4 macro definions
+that are expanded by m4 after they are introduced.
+
+   The only assumption that is absolutely baked into the macro
+definitions Flex ships is that the bodies of initializers for arrays of
+integers consist of decimal numeric literals separated by commas (and
+optional whitespace).
+
+   Otherwise, knowledge of each target language's syntax lives in a
+language-specific skeleton file that is digested into a data structure
+inside Flex when Flex is compiled.  The skeleton files are part of the
+Flex source distribution; they are not required by the Flex executable.
+
+   A few pieces of language-specific information that cannot
+conveniently be represented in a skeleton file are supplied by a
+per-language method table in the C code.  All the Flex code that
+accesses language-specific information goes through a global pointer
+named "backend" to a method table.  One method is a function to generate
+an appropriate suffix for output files.
+
+   For example: The methods for the C and C++ back end live in a source
+file named 'cpp_backend.c' (so named because both languages use the C
+preprocessor), and in a skeleton file named 'cpp-flex.skl' which is
+digested into a member of the method table when Flex is built.
+
+
+File: flex.info,  Node: Getting Started,  Next: Development Steps,  Prev: Overview,  Up: Retargeting Flex
+
+A.5.2 Getting Started
+---------------------
+
+To get started on writing a new back end, browse 'src/skeletons,c' to
+get some idea of how skeleton files are queried, then read a skeleton
+file.  If no sketon exists of a language that is closer to your target,
+the C99 back end is specifically intended to be cloned and used as a
+launch point for new back ends.
+
+   This file you are looking at is processed through GNU m4 during the
+pre-compilation stage of Flex.  At this time only macros starting with
+'m4preproc_' are processed, and quoting is normal (that is, the quote
+opener is a back-tick (ASCII 96) and the quote closer is a tick or
+single quote (ASCII 39) (1).  The main purpose of this expansion phase
+is to set Flex version symbols.
+
+   At Flex compilation time, the preprocessed skeleton is translated
+into a comma-separated list of doublequoted strings which is stuffed
+into a language- specific method block compiled into the flex binary.
+
+   At scanner generation time, , the skeleton is generated and filtered
+(again) through m4.  Macros beginning with 'm4_' will be processed.  The
+quoting is "[[" and "]]" so we don't interfere with user code.
+
+   A line beginning with "%#" is a comment.  These comments are omitted
+from the generated scanner.
+
+   A line beginning with "%%" is a stop-point, where code is inserted by
+Flex.  Each stop-point is numbered here and also in the code generator.
+Stop points will be inserted into the generated scanner as a comment.
+This is to aid those who edit skeletons.
+
+   You'll want to start by studying the 'M4_PROPERTY_*' macros near the
+top of the skeleton file.  They declare properties of the back end like
+its name and normal source-code suffix.  These aren't used for code
+generation; they're for Flex to read and key on.
+
+   Following those are the 'M4_HOOK_*' macros.  Rather than emit literal
+language syntax, Flex ships calls to these macros which are expected to
+be expanded to to the correct language syntax within the skeleton.  The
+other things flex ships which appear in the output code are mostly
+bodies for table initializers, with associated macros for typenames and
+table dimensions.  The names of all such macros have the prefix
+"M4_HOOK_"; you can study them in the Flex code by grepping for that
+prefix.
+
+   Flex ships another fairly large set of macros that are guard
+conditions for conditional macroexpanion.  The values of these symbols
+don't directly appear in the output, but they control the shape of the
+generated code.  The names of such macros have the prefixes "M4_MODE_"
+or "M4_YY_"; you can study them in the Flex code by grepping for these
+prefixes.  Many of these symbols correspond to Flex command-line
+options.
+
+   ---------- Footnotes ----------
+
+   (1) See chapter 3.2 of the m4 manual, "Quoting input to m4", for more
+information.
+
+
+File: flex.info,  Node: Development Steps,  Next: Translation Guidelines,  Prev: Getting Started,  Up: Retargeting Flex
+
+A.5.3 Development Steps
+-----------------------
+
+To write support for a language, you'll want to do the following steps:
+
+  1. Clone one of the existing skeletons.  If the language you are
+     supporting is named FOO, you should create a file named
+     'foo-flex.skl'.
+
+  2. Modify 'skeleton.c' to ass the digested form of your skeleton to
+     the 'backends' list.
+
+  3. Add the name of your skeleton file to EXTRA_DIST.
+
+  4. Add a production to 'src/Makefile.am' parallel to the one that
+     produces 'cpp-skel.h'.  Your objective is to make a string list
+     initializer from your skeleton file that can be linked with flex
+     and is pointed at by the skel nember of your language back end.
+
+  5. The interesting part: mutate your new back end and skeleton so they
+     produce code in your desired target language.
+
+  6. Add a test suite for your back end.  You should be able to clone
+     one of the existing sets of test loads to get good coverage.  Note
+     that is highly unlikely your back end will be accepted into the
+     flex distribution without a test suite.  Fortunately, adapting the
+     existing tests should not be difficult.  There is some guidance in
+     the 'tests/README' file of the source distribution.
+
+   Syntactically C-like languages such as Go, Rust, and Java should be
+easy targets.  Almost anything generally descended from Algol shouldn't
+be much more difficult; this certainly includes the whole
+Pascal/Modula/Oberon family.
+
+   The C99 back end can be used for production, but it is really
+intended as a launch point to be cloned by people writing support for
+additional languages.  Accordingly, it omits support for some features
+that can't be practically ported out of C in order to lower the
+complexity of what needs to be translated to a new target language.
+These features are: the Bison bridge, header generation, and loadable
+tables.
+
+
+File: flex.info,  Node: Translation Guidelines,  Prev: Development Steps,  Up: Retargeting Flex
+
+A.5.4 Translation Guidelines
+----------------------------
+
+   * Don't bother supporting non-reentrant parser generation.  The
+     interface of original Lex with all those globals hanging out needs
+     to be supported in C for backwards compatibility, but there is no
+     need to carry it forward.
+
+   * The "one exception" to target-syntax independence hinted at earlier
+     is some C code spliced into the skeleton when table serialization
+     is enabled.  This option is thus available only with the C back
+     end; you need not bother supporting it in yours.
+
+   * If your target language has an object system, you probably want
+     your back end to generate a class named by default FlexLexer (as
+     the C++ back end does) with all of the controls and query functions
+     as methods.  As in C++, '%option yyclass' should modify the class
+     name.  If your target language has a module system, the -P option
+     (which in C/C++ sets a common prefix on exposed entry points) can
+     be pressed into service to set the module name.
+
+   The following assumptions in the code might trip you up and require
+fixes outside a back end.
+
+  1. As previously noted, the item separator in data initializers is a
+     comma.  Flex does not assume that a trailing comma after the last
+     initializer element is legal, though it is legal in C/C++.
+
+  2. Either case arms can be stacked as in C; that is, there is an
+     implicit fallthrough if the case arm has no code.  Or, there is an
+     explicit fallthrough keyword that enables this, as in Go.
+
+   By putting a 'yyterminate()' call in the expansion of
+'M4_HOOK_EOF_STATE_CASE_FALLTHROUGH' and defining an empty
+'M4_HOOK_EOF_STATE_CASE_TERMINATE' macro, you could handle languages
+like Pascal.
+
+
+File: flex.info,  Node: Deprecated Interfaces,  Prev: Retargeting Flex,  Up: Appendices
+
+A.6 Deprecated interfaces, , Retargeting Flex
+=============================================
+
+Long-time users of Flex and its predecessor, Lex, may notice that the
+examples in this manual look a little different than they used to.  They
+have changed because of the support for targeting languages other than
+C/C++.
+
+   All the old interfaces are still in place for legacy C code to use.
+But some are now deprecated and should not be used in new code.  Doing
+so will hinder forward portability someday.
+
+   These changes are necessary because the documented Flex interface can
+no longer rely on controlling scanner generation by defining
+preprocessor macros.  Most languages other than C/C++ don't have text
+macros, and none of those that do emulate C #define closely enough to
+preserve the behavior dependent on it.  Thus interface calls in
+multi-language Flex need to be functions, at least syntactically (though
+many are still implemented as macros for C/C++).
+
+   A list of deprecated interfaces and their replacements follows.
+Again, all are still available in the default C/C++ back end, but not in
+any other.
+
+   In the default back end, flex recognizes yybegin(), yyecho(),
+yystart(), yyunput(), yyatbol() and yysetbol() only inside rule actions,
+where it rewrites each to the old interface.  They are not macros, so a
+program can have its own functions with those names.  Outside an action,
+use the old interface.
+
+   * BEGIN: Replaced by yybegin()
+
+   * ECHO: Replaced by yyecho()
+
+   * REJECT: Replaced by yyreject()
+
+   * #define YY_DECL: Replaced by the 'yydecl' option.
+
+   * #define YYLMAX: Replaced by the 'yylmax' option.
+
+   * #define YY_INPUT: Replaced by the 'noyyread' option.
+
+   * YYSTART: Replaced by yystart().
+
+   * YY_AT_BOL(): Replaced by yyatbol().
+
+   * yy_set_bol(): Replaced by yysetbol()
+
+   * input(): May be written yyinput() in an action.  The default C back
+     end still names the function input(), as flex 2.6.4 did, and the
+     C++ back end names it yyinput().
+
+   * : unput(): Replaced by yyunput().
+
+   * #define YY_EXTRA_TYPE: Replaced by the 'extra-type' option.
+
+   * #define YY_USER_INIT: Replaced by the 'user-init' option.
+
+   * #define YY_USER_ACTION replaced by 'pre-action' option.
+
+   * #define YY_BREAK: Still used by the default back end.  The
+     'post-action' option does the same in every back end.
+
+   * YYSTATE: is accepted as an alias for 'yystart()' (since that is
+     what's used by AT&T 'lex').
+
+   * YY_FLUSH_BUFFER: replaced by yy_flush_current_buffer().
+
+   * YY_CURRENT_BUFFER: replaced by yy_current_buffer().
+
+   * YY_BUFFER_STATE: replaced by yybuffer.
+
+   * YY_FATAL_ERROR: replaced by yypanic().  To supply your own handler,
+     simply use '%option noyypanic' so the default handler is not
+     generated, then write your own handler with the same prototype.
+
+   * YY_NEW_FILE: In previous versions of 'flex', when assigning 'yyin'
+     to a new input file, after doing the assignment you had to call the
+     special action 'YY_NEW_FILE'.  This is no longer necessary.
+
+   * FLEX_SCANNER: Not meaningful outside of the C back end, and not
+     defined.
+
+   * FLEX_DEBUG: Outside the default C back end, this is a constant of
+     type bool rather rthan a preprocessor symbol.
+
+   * FLEX_BETA: Its behavior can't be replicated without the C
+     preprocessor.  Test for YY_FLEX_SUBMINOR_VERSION instead.
+
+   * YY_BUF_SIZE: replaced by '%option bufsize'.
+
+   * : yyterminate(): Backends that don't use the C preprocessor cannot
+     support redefining this hook with #define.  Instead, set it with
+     the 'yyterminate' option.
+
+   Where entry point names have been downcased and had underscores
+removed, it's because some languages in the expected target set for Flex
+- notably Go and Python - have validator/linter tools that would
+complain about uppercase or underscores or both.  It would obviously be
+best if the parts of the public API that have to change to conform to
+local conventions are small and not commonly used.
+
+   This is also why the functions 'yy_current_buffer()',
+'yy_flush_current_buffer()', and 'yy_set_interactive()' do not have
+rewrite rules (see *Note option-rewrite::); simply removing the
+underscores would have produced names that are uncomfortably long and
+hard on the eyeballs.  We leave it to the API binding for each
+individual target language to choose whether they should be left as is,
+camel-cased, or otherwise adapted to local conventions.
+
+
+File: flex.info,  Node: Indices,  Prev: Appendices,  Up: Top
+
+Indices
+*******
+
+* Menu:
+
+* Concept Index::
+* Index of Functions::
+* Index of Variables::
+* Index of Data Types::
+* Index of Hooks::
+* Index of Scanner Options::
+
+
+File: flex.info,  Node: Concept Index,  Next: Index of Functions,  Prev: Indices,  Up: Indices
+
+Concept Index
+=============
+
+ [index ]
+* Menu:
+
+* $ as normal character in patterns:     Patterns.            (line 278)
+* %array, advantages of:                 Matching.            (line  43)
+* %array, use of:                        Matching.            (line  29)
+* %array, with C++:                      Matching.            (line  65)
+* %option noyywrap:                      Generated Scanner.   (line  98)
+* %pointer, and yyunput():               Actions.             (line 161)
+* %pointer, use of:                      Matching.            (line  29)
+* %top:                                  Definitions Section. (line  44)
+* %{ and %}, in Definitions Section:     Definitions Section. (line  40)
+* %{ and %}, in Rules Section:           Actions.             (line  26)
+* <<EOF>>, use of:                       EOF.                 (line  29)
+* [] in patterns:                        Patterns.            (line  15)
+* ^ as non-special character in patterns: Patterns.           (line 278)
+* |, in actions:                         Actions.             (line  33)
+* |, use of:                             Actions.             (line  85)
+* accessor functions, use of:            Accessor Methods.    (line  18)
+* actions:                               Actions.             (line   6)
+* actions, embedded C strings:           Actions.             (line  26)
+* actions, use of { and }:               Actions.             (line  26)
+* aliases, how to define:                Definitions Section. (line  10)
+* arguments, command-line:               Scanner Options.     (line   6)
+* array, default size for yytext:        User Values.         (line  13)
+* backing up, eliminating:               Performance.         (line  54)
+* backing up, eliminating by adding error rules: Performance. (line 104)
+* backing up, eliminating with catch-all rule: Performance.   (line 118)
+* backing up, example of eliminating:    Performance.         (line  49)
+* beginning of line, in patterns:        Patterns.            (line 127)
+* bison, bridging with flex:             Bison Bridge.        (line   6)
+* bison, parser:                         Bison Bridge.        (line  53)
+* bison, scanner to be called from bison: Bison Bridge.       (line  34)
+* BOL, checking the BOL flag:            Misc Controls.       (line  46)
+* BOL, in patterns:                      Patterns.            (line 127)
+* BOL, setting it:                       Misc Controls.       (line  40)
+* braces in patterns:                    Patterns.            (line  42)
+* bugs, reporting:                       Reporting Bugs.      (line   6)
+* C code in flex input:                  Definitions Section. (line  40)
+* C++:                                   Cxx.                 (line   9)
+* C++ and %array:                        User Values.         (line  23)
+* C++ I/O, customizing:                  How do I use my own I/O classes in a C++ scanner?.
+                                                              (line   9)
+* C++ scanners, including multiple scanners: Cxx.             (line 207)
+* C++ scanners, use of:                  Cxx.                 (line 138)
+* c++, experimental form of scanner class: Cxx.               (line   6)
+* C++, multiple different scanners:      Cxx.                 (line 202)
+* C-strings, in actions:                 Actions.             (line  26)
+* case-insensitive, effect on character classes: Patterns.    (line 219)
+* character classes in patterns:         Patterns.            (line 189)
+* character classes in patterns, syntax of: Patterns.         (line  15)
+* character classes, equivalence of:     Patterns.            (line 208)
+* clearing an input buffer:              Multiple Input Buffers.
+                                                              (line  72)
+* command-line options:                  Scanner Options.     (line   6)
+* comments in flex input:                Definitions Section. (line  37)
+* comments in the input:                 Comments in the Input.
+                                                              (line  25)
+* comments, discarding:                  Actions.             (line 180)
+* comments, example of scanning C comments: Start Conditions. (line 139)
+* comments, in actions:                  Actions.             (line  26)
+* comments, in rules section:            Comments in the Input.
+                                                              (line  12)
+* comments, syntax of:                   Comments in the Input.
+                                                              (line   6)
+* comments, valid uses of:               Comments in the Input.
+                                                              (line  25)
+* compressing whitespace:                Actions.             (line  22)
+* concatenation, in patterns:            Patterns.            (line 111)
+* copyright of flex:                     Copyright.           (line   6)
+* counting characters and lines; non-reentrant: Simple Examples.
+                                                              (line  48)
+* counting characters and lines; reentrant: Simple Examples.  (line  23)
+* customizing I/O in C++ scanners:       How do I use my own I/O classes in a C++ scanner?.
+                                                              (line   9)
+* default rule:                          Simple Examples.     (line  15)
+* default rule <1>:                      Matching.            (line  20)
+* defining pattern aliases:              Definitions Section. (line  21)
+* Definitions, in flex input:            Definitions Section. (line   6)
+* deleting lines from input:             Actions.             (line  13)
+* discarding C comments:                 Actions.             (line 180)
+* distributing flex:                     Copyright.           (line   6)
+* embedding C code in flex input:        Definitions Section. (line  40)
+* end of file, in patterns:              Patterns.            (line 150)
+* end of line, in negated character classes: Patterns.        (line 240)
+* end of line, in patterns:              Patterns.            (line 131)
+* end-of-file, and yyrestart():          Generated Scanner.   (line  43)
+* EOF and yyrestart():                   Generated Scanner.   (line  43)
+* EOF in patterns, syntax of:            Patterns.            (line 150)
+* EOF, example using multiple input buffers: Multiple Input Buffers.
+                                                              (line  88)
+* EOF, explanation:                      EOF.                 (line   6)
+* EOF, pushing back:                     Actions.             (line 170)
+* EOL, in negated character classes:     Patterns.            (line 240)
+* EOL, in patterns:                      Patterns.            (line 131)
+* error messages, end of buffer missed:  Lex and Posix.       (line  51)
+* error reporting, diagnostic messages:  Diagnostics.         (line   6)
+* error reporting, in C++:               Cxx.                 (line 122)
+* error rules, to eliminate backing up:  Performance.         (line 102)
+* escape sequences in patterns, syntax of: Patterns.          (line  57)
+* exiting with yyterminate():            Actions.             (line 208)
+* experimental form of c++ scanner class: Cxx.                (line   6)
+* extended scope of start conditions:    Start Conditions.    (line 266)
+* file format:                           Format.              (line   6)
+* file format, serialized tables:        Tables File Format.  (line   6)
+* flushing an input buffer:              Multiple Input Buffers.
+                                                              (line  72)
+* flushing the internal buffer:          Actions.             (line 202)
+* format of flex input:                  Format.              (line   6)
+* format of input file:                  Format.              (line   9)
+* freeing tables:                        Loading and Unloading Serialized Tables.
+                                                              (line   6)
+* getting current start state with yystart(): Start Conditions.
+                                                              (line 188)
+* halting with yyterminate():            Actions.             (line 208)
+* handling include files with multiple input buffers: Multiple Input Buffers.
+                                                              (line  94)
+* handling include files with multiple input buffers <1>: Multiple Input Buffers.
+                                                              (line 128)
+* header files, with C++:                Cxx.                 (line 207)
+* include files, with C++:               Cxx.                 (line 207)
+* input file, Definitions section:       Definitions Section. (line   6)
+* input file, Rules Section:             Rules Section.       (line   6)
+* input file, user code Section:         User Code Section.   (line   6)
+* input, format of:                      Format.              (line   6)
+* input, matching:                       Matching.            (line   6)
+* interfaces, deprecated:                Deprecated Interfaces.
+                                                              (line   6)
+* keywords, for performance:             Performance.         (line 200)
+* language independence:                 Retargeting Flex.    (line   6)
+* lex (traditional) and POSIX:           Lex and Posix.       (line   6)
+* LexerInput, overriding:                How do I use my own I/O classes in a C++ scanner?.
+                                                              (line   9)
+* LexerOutput, overriding:               How do I use my own I/O classes in a C++ scanner?.
+                                                              (line   9)
+* limitations of flex:                   Limitations.         (line   6)
+* literal text in patterns, syntax of:   Patterns.            (line  54)
+* loading tables at runtime:             Loading and Unloading Serialized Tables.
+                                                              (line   6)
+* m4:                                    M4 Dependency.       (line   6)
+* Makefile, example of implicit rules:   Makefiles and Flex.  (line  21)
+* Makefile, explicit example:            Makefiles and Flex.  (line  33)
+* Makefile, syntax:                      Makefiles and Flex.  (line   6)
+* matching C-style double-quoted strings: Start Conditions.   (line 199)
+* matching, and trailing context:        Matching.            (line   6)
+* matching, length of:                   Matching.            (line   6)
+* matching, multiple matches:            Matching.            (line   6)
+* member functions, C++:                 Cxx.                 (line   9)
+* memory management:                     Memory Management.   (line   6)
+* memory, allocating input buffers:      Multiple Input Buffers.
+                                                              (line  19)
+* memory, considerations for reentrant scanners: Init and Destroy Functions.
+                                                              (line   6)
+* memory, deleting input buffers:        Multiple Input Buffers.
+                                                              (line  52)
+* memory, for start condition stacks:    Start Conditions.    (line 300)
+* memory, serialized tables:             Serialized Tables.   (line   6)
+* memory, serialized tables <1>:         Loading and Unloading Serialized Tables.
+                                                              (line   6)
+* methods, c++:                          Cxx.                 (line   9)
+* minimal scanner:                       Matching.            (line  24)
+* multiple input streams:                Multiple Input Buffers.
+                                                              (line   6)
+* name definitions, not POSIX:           Lex and Posix.       (line  76)
+* negating ranges in patterns:           Patterns.            (line  23)
+* newline, matching in patterns:         Patterns.            (line 135)
+* non-POSIX features of flex:            Lex and Posix.       (line 144)
+* noyywrap, %option:                     Generated Scanner.   (line  98)
+* NUL character in patterns, syntax of:  Patterns.            (line  62)
+* octal characters in patterns:          Patterns.            (line  65)
+* options, command-line:                 Scanner Options.     (line   6)
+* overriding LexerInput:                 How do I use my own I/O classes in a C++ scanner?.
+                                                              (line   9)
+* overriding LexerOutput:                How do I use my own I/O classes in a C++ scanner?.
+                                                              (line   9)
+* overriding the memory routines:        Overriding The Default Memory Management.
+                                                              (line  41)
+* Pascal-like language:                  Simple Examples.     (line 140)
+* pattern aliases, defining:             Definitions Section. (line  21)
+* pattern aliases, expansion of:         Patterns.            (line  51)
+* pattern aliases, how to define:        Definitions Section. (line  10)
+* pattern aliases, use of:               Definitions Section. (line  28)
+* patterns and actions on different lines: Lex and Posix.     (line 102)
+* patterns, character class equivalence: Patterns.            (line 208)
+* patterns, common:                      Common Patterns.     (line   6)
+* patterns, end of line:                 Patterns.            (line 303)
+* patterns, grouping and precedence:     Patterns.            (line 170)
+* patterns, in rules section:            Patterns.            (line   6)
+* patterns, invalid trailing context:    Patterns.            (line 288)
+* patterns, matching:                    Matching.            (line   6)
+* patterns, precedence of operators:     Patterns.            (line 164)
+* patterns, repetitions with grouping:   Patterns.            (line 187)
+* patterns, special characters treated as non-special: Patterns.
+                                                              (line 296)
+* patterns, syntax:                      Patterns.            (line   9)
+* patterns, syntax <1>:                  Patterns.            (line   9)
+* patterns, tuning for performance:      Performance.         (line  49)
+* patterns, valid character classes:     Patterns.            (line 195)
+* performance optimization, matching longer tokens: Performance.
+                                                              (line 167)
+* performance optimization, recognizing keywords: Performance.
+                                                              (line 205)
+* performance, backing up:               Performance.         (line  49)
+* performance, considerations:           Performance.         (line   6)
+* performance, using keywords:           Performance.         (line 200)
+* popping an input buffer:               Multiple Input Buffers.
+                                                              (line  66)
+* POSIX and lex:                         Lex and Posix.       (line   6)
+* POSIX comp;compliance:                 Lex and Posix.       (line 144)
+* POSIX, character classes in patterns, syntax of: Patterns.  (line  15)
+* pre-action to track each time a rule is matched: Misc Controls.
+                                                              (line  14)
+* pushing an input buffer:               Multiple Input Buffers.
+                                                              (line  58)
+* pushing back characters with yyless:   Actions.             (line 133)
+* pushing back characters with yyunput:  Actions.             (line 142)
+* pushing back characters with yyunput(): Actions.            (line 146)
+* pushing back EOF:                      Actions.             (line 170)
+* ranges in patterns:                    Patterns.            (line  19)
+* ranges in patterns, negating:          Patterns.            (line  23)
+* recognizing C comments:                Start Conditions.    (line 142)
+* reentrant scanners, multiple interleaved scanners: Reentrant Uses.
+                                                              (line  10)
+* reentrant scanners, recursive invocation: Reentrant Uses.   (line  30)
+* reentrant, accessing flex variables:   Global Replacement.  (line   6)
+* reentrant, accessor functions:         Accessor Methods.    (line   6)
+* reentrant, API explanation:            Reentrant Overview.  (line   6)
+* reentrant, calling functions:          Extra Reentrant Argument.
+                                                              (line   6)
+* reentrant, example of:                 Reentrant Example.   (line   6)
+* reentrant, explanation:                Reentrant.           (line   6)
+* reentrant, extra data:                 Extra Data.          (line   6)
+* reentrant, initialization:             Init and Destroy Functions.
+                                                              (line   6)
+* regular expressions, in patterns:      Patterns.            (line   6)
+* reporting bugs:                        Reporting Bugs.      (line   6)
+* restarting the scanner:                Lex and Posix.       (line  55)
+* retargeting:                           Retargeting Flex.    (line   6)
+* RETURN, within actions:                Generated Scanner.   (line  61)
+* rule hook:                             Misc Controls.       (line  46)
+* rule hooks, for use in actions:        Actions.             (line  50)
+* rules, default:                        Simple Examples.     (line  15)
+* rules, in flex input:                  Rules Section.       (line   6)
+* scanner, definition of:                Introduction.        (line   6)
+* sections of flex input:                Format.              (line   6)
+* serialization:                         Serialized Tables.   (line   6)
+* serialization of tables:               Creating Serialized Tables.
+                                                              (line   6)
+* serialized tables, multiple scanners:  Creating Serialized Tables.
+                                                              (line  26)
+* stack, input buffer pop:               Multiple Input Buffers.
+                                                              (line  66)
+* stack, input buffer push:              Multiple Input Buffers.
+                                                              (line  58)
+* stacks, routines for manipulating:     Start Conditions.    (line 282)
+* start condition, applying to multiple patterns: Start Conditions.
+                                                              (line 254)
+* start conditions:                      Start Conditions.    (line   6)
+* start conditions, behavior of default rule: Start Conditions.
+                                                              (line  82)
+* start conditions, exclusive:           Start Conditions.    (line  53)
+* start conditions, for different interpretations of same input: Start Conditions.
+                                                              (line 111)
+* start conditions, in patterns:         Patterns.            (line 140)
+* start conditions, inclusive:           Start Conditions.    (line  44)
+* start conditions, inclusive v.s. exclusive: Start Conditions.
+                                                              (line  24)
+* start conditions, integer values:      Start Conditions.    (line 162)
+* start conditions, multiple:            Start Conditions.    (line  17)
+* start conditions, special wildcard condition: Start Conditions.
+                                                              (line  68)
+* start conditions, use of a stack:      Start Conditions.    (line 282)
+* start conditions, use of wildcard condition (<*>): Start Conditions.
+                                                              (line  72)
+* start conditions, using yybegin():     Start Conditions.    (line  94)
+* stdin, default for yyin:               Generated Scanner.   (line  38)
+* stdout, as default for yyout:          Generated Scanner.   (line 106)
+* strings, scanning strings instead of files: Multiple Input Buffers.
+                                                              (line 176)
+* tables, creating serialized:           Creating Serialized Tables.
+                                                              (line   6)
+* tables, file format:                   Tables File Format.  (line   6)
+* tables, freeing:                       Loading and Unloading Serialized Tables.
+                                                              (line   6)
+* tables, loading and unloading:         Loading and Unloading Serialized Tables.
+                                                              (line   6)
+* terminating with yyterminate():        Actions.             (line 208)
+* token:                                 Matching.            (line  14)
+* trailing context, in patterns:         Patterns.            (line 118)
+* trailing context, limits of:           Patterns.            (line 278)
+* trailing context, matching:            Matching.            (line   6)
+* trailing context, performance costs:   Performance.         (line  12)
+* trailing context, variable length:     Performance.         (line 141)
+* user code, in flex input:              User Code Section.   (line   6)
+* username expansion:                    Simple Examples.     (line   8)
+* using integer values of start condition names: Start Conditions.
+                                                              (line 162)
+* verbatim text in patterns, syntax of:  Patterns.            (line  54)
+* warning, dangerous trailing context:   Limitations.         (line  20)
+* warning, rule cannot be matched:       Diagnostics.         (line  14)
+* warnings, diagnostic messages:         Diagnostics.         (line   6)
+* whitespace, compressing:               Actions.             (line  22)
+* yacc interface:                        Yacc.                (line  17)
+* yacc, interface:                       Yacc.                (line   6)
+* yyalloc, overriding:                   Overriding The Default Memory Management.
+                                                              (line   9)
+* yybegin():                             Actions.             (line  57)
+* yybegin(), explanation:                Start Conditions.    (line  84)
+* yyecho():                              Actions.             (line  54)
+* yyecho(), and yyout:                   Generated Scanner.   (line 106)
+* yyfree, overriding:                    Overriding The Default Memory Management.
+                                                              (line   9)
+* yyin:                                  Generated Scanner.   (line  38)
+* yyinput():                             Actions.             (line 173)
+* yyleng:                                Matching.            (line  14)
+* yyleng, modification of:               Actions.             (line  47)
+* yyless():                              Actions.             (line 127)
+* yyless(), pushing back characters:     Actions.             (line 133)
+* yylex(), in generated scanner:         Generated Scanner.   (line   6)
+* yylex(), overriding, yydecl:           Generated Scanner.   (line  15)
+* yylex, overriding the prototype of:    Generated Scanner.   (line  18)
+* yylineno, in a reentrant scanner:      Reentrant Functions. (line  36)
+* yylineno, performance costs:           Performance.         (line  12)
+* yymore():                              Actions.             (line 106)
+* yymore() to append token to previous token: Actions.        (line 112)
+* yymore(), mega-kludge:                 Actions.             (line 112)
+* yymore, and yyleng:                    Actions.             (line  47)
+* yymore, performance penalty of:        Actions.             (line 121)
+* yyout:                                 Generated Scanner.   (line 106)
+* yyread:                                Generated Scanner.   (line  65)
+* yyread(), overriding:                  Generated Scanner.   (line  75)
+* yyrealloc, overriding:                 Overriding The Default Memory Management.
+                                                              (line   9)
+* yyreject():                            Actions.             (line  61)
+* yyreject(), calling multiple times:    Actions.             (line  85)
+* yyreject(), performance costs:         Performance.         (line  12)
+* yyrestart():                           Generated Scanner.   (line  43)
+* yystart(), example:                    Start Conditions.    (line 184)
+* yyterminate():                         Actions.             (line 208)
+* yytext:                                Matching.            (line  14)
+* yytext, default array size:            User Values.         (line  13)
+* yytext, memory considerations:         A Note About yytext And Memory.
+                                                              (line   6)
+* yytext, modification of:               Actions.             (line  42)
+* yytext, two types of:                  Matching.            (line  29)
+* yyunput():                             Actions.             (line 142)
+* yyunput(), and %pointer:               Actions.             (line 161)
+* yyunput(), pushing back characters:    Actions.             (line 146)
+* yywrap():                              Generated Scanner.   (line  90)
+* yywrap, default for:                   Generated Scanner.   (line  98)
+* yy_current_buffer(), and multiple buffers: Multiple Input Buffers.
+                                                              (line  84)
+* YY_EXTRA_TYPE, defining your own type: Extra Data.          (line  38)
+* yy_flush_current_buffer():             Actions.             (line 202)
+
+
+File: flex.info,  Node: Index of Functions,  Next: Index of Variables,  Prev: Concept Index,  Up: Indices
+
+Index of Functions
+==================
+
+This is an index of functions and preprocessor macros that look like
+functions.  For macros that expand to variables or constants, see *note
+Index of Variables::.
+
+ [index ]
+* Menu:
+
+* debug (C++ only):                      Cxx.                 (line  58)
+* LexerError (C++ only):                 Cxx.                 (line 122)
+* LexerInput (C++ only):                 Cxx.                 (line 107)
+* LexerOutput (C++ only):                Cxx.                 (line 117)
+* lineno (C++ only):                     Cxx.                 (line  48)
+* set_debug (C++ only):                  Cxx.                 (line  52)
+* switch_streams (C++ only):             Cxx.                 (line  92)
+* yyatbol:                               Misc Controls.       (line  46)
+* yybegin():                             Start Conditions.    (line  84)
+* yyFlexLexer constructor (C++ only):    Cxx.                 (line  71)
+* yyget_debug:                           Reentrant Functions. (line   8)
+* yyget_extra:                           Extra Data.          (line  20)
+* yyget_extra <1>:                       Reentrant Functions. (line   8)
+* yyget_in:                              Reentrant Functions. (line   8)
+* yyget_leng:                            Reentrant Functions. (line   8)
+* yyget_lineno:                          Reentrant Functions. (line   8)
+* yyget_out:                             Reentrant Functions. (line   8)
+* yyget_text:                            Reentrant Functions. (line   8)
+* YYLeng (C++ only):                     Cxx.                 (line  44)
+* yylex (C++ version):                   Cxx.                 (line  80)
+* yylex (reentrant version):             Bison Bridge.        (line  22)
+* yylex (reentrant version) <1>:         Bison Bridge.        (line  27)
+* yylex_destroy:                         Init and Destroy Functions.
+                                                              (line   6)
+* yylex_init:                            Init and Destroy Functions.
+                                                              (line   6)
+* yypop_buffer_state:                    Multiple Input Buffers.
+                                                              (line  66)
+* yypush_buffer_state:                   Multiple Input Buffers.
+                                                              (line  58)
+* yyrestart:                             User Values.         (line  40)
+* yysetbol:                              Misc Controls.       (line  40)
+* yyset_debug:                           Reentrant Functions. (line   8)
+* yyset_extra:                           Extra Data.          (line  20)
+* yyset_extra <1>:                       Reentrant Functions. (line   8)
+* yyset_in:                              Reentrant Functions. (line   8)
+* yyset_lineno:                          Reentrant Functions. (line   8)
+* yyset_out:                             Reentrant Functions. (line   8)
+* yytables_destroy:                      Loading and Unloading Serialized Tables.
+                                                              (line  23)
+* yytables_fload:                        Loading and Unloading Serialized Tables.
+                                                              (line  10)
+* YYText (C++ only):                     Cxx.                 (line  40)
+* yy_create_buffer:                      Multiple Input Buffers.
+                                                              (line  19)
+* yy_delete_buffer:                      Multiple Input Buffers.
+                                                              (line  52)
+* yy_flush_buffer:                       Multiple Input Buffers.
+                                                              (line  72)
+* yy_new_buffer:                         Multiple Input Buffers.
+                                                              (line  78)
+* yy_pop_state:                          Start Conditions.    (line 291)
+* yy_push_state:                         Start Conditions.    (line 285)
+* yy_scan_buffer:                        Multiple Input Buffers.
+                                                              (line 205)
+* yy_scan_bytes:                         Multiple Input Buffers.
+                                                              (line 190)
+* yy_scan_string:                        Multiple Input Buffers.
+                                                              (line 184)
+* yy_set_interactive:                    Misc Controls.       (line  28)
+* yy_switch_to_buffer:                   Multiple Input Buffers.
+                                                              (line  41)
+* yy_top_state:                          Start Conditions.    (line 295)
+
+
+File: flex.info,  Node: Index of Variables,  Next: Index of Data Types,  Prev: Index of Functions,  Up: Indices
+
+Index of Variables
+==================
+
+This is an index of variables, constants, and preprocessor macros that
+expand to variables or constants.
+
+ [index ]
+* Menu:
+
+* INITIAL:                               Start Conditions.    (line  84)
+* yyextra:                               Extra Data.          (line   6)
+* yyin:                                  User Values.         (line  29)
+* yyleng:                                User Values.         (line  26)
+* yylloc:                                Bison Bridge.        (line   6)
+* yylmax:                                User Values.         (line  13)
+* yylval:                                Bison Bridge.        (line   6)
+* yylval, with yacc:                     Yacc.                (line   6)
+* yyout:                                 User Values.         (line  49)
+* yyscanner (reentrant only):            Extra Reentrant Argument.
+                                                              (line   6)
+* yystart():                             User Values.         (line  57)
+* yytext:                                Matching.            (line  29)
+* yytext <1>:                            User Values.         (line   9)
+* yy_current_buffer():                   User Values.         (line  54)
+* YY_END_OF_BUFFER_CHAR:                 Multiple Input Buffers.
+                                                              (line 205)
+* YY_NUM_RULES:                          Misc Controls.       (line  16)
+
+
+File: flex.info,  Node: Index of Data Types,  Next: Index of Hooks,  Prev: Index of Variables,  Up: Indices
+
+Index of Data Types
+===================
+
+ [index ]
+* Menu:
+
+* %option extra-type (reentrant only):   Extra Data.          (line  20)
+* FlexLexer (C++ only):                  Cxx.                 (line  67)
+* yybuffer:                              Multiple Input Buffers.
+                                                              (line  31)
+* yyFlexLexer (C++ only):                Cxx.                 (line  67)
+* YYLTYPE:                               Bison Bridge.        (line   6)
+* yyscan_t (reentrant only):             About yyscan_t.      (line   6)
+* YYSTYPE:                               Bison Bridge.        (line   6)
+* yy_size_t:                             Multiple Input Buffers.
+                                                              (line 218)
+
+
+File: flex.info,  Node: Index of Hooks,  Next: Index of Scanner Options,  Prev: Index of Data Types,  Up: Indices
+
+Index of Hooks
+==============
+
+This is an index of "hooks" that the user may define.  These hooks
+typically correspond to specific locations in the generated scanner, and
+may be used to insert arbitrary code.
+
+ [index ]
+* Menu:
+
+* %option post-action:                   Misc Controls.       (line  49)
+* %option pre-action:                    Misc Controls.       (line   6)
+* %option user-init:                     Misc Controls.       (line  23)
+* yyterminate:                           Code-Level And API Options.
+                                                              (line 100)
+
+
+File: flex.info,  Node: Index of Scanner Options,  Prev: Index of Hooks,  Up: Indices
+
+Index of Scanner Options
+========================
+
+ [index ]
+* Menu:
+
+* -+:                                    Code-Level And API Options.
+                                                              (line  45)
+* --7bit:                                Options Affecting Scanner Behavior.
+                                                              (line  85)
+* --8bit:                                Options Affecting Scanner Behavior.
+                                                              (line 104)
+* --align:                               Options for Scanner Speed and Size.
+                                                              (line  15)
+* --always-interactive:                  Options Affecting Scanner Behavior.
+                                                              (line 116)
+* --array:                               Code-Level And API Options.
+                                                              (line  49)
+* --backup:                              Debugging Options.   (line   6)
+* --batch:                               Options Affecting Scanner Behavior.
+                                                              (line  52)
+* --bison-bridge:                        Code-Level And API Options.
+                                                              (line  12)
+* --bison-locations:                     Code-Level And API Options.
+                                                              (line  19)
+* --c++:                                 Code-Level And API Options.
+                                                              (line  45)
+* --case-insensitive:                    Options Affecting Scanner Behavior.
+                                                              (line  34)
+* --debug:                               Debugging Options.   (line  16)
+* --default:                             Options Affecting Scanner Behavior.
+                                                              (line 113)
+* --ecs:                                 Options for Scanner Speed and Size.
+                                                              (line  24)
+* --emit:                                Options Affecting Scanner Behavior.
+                                                              (line   6)
+* --fast:                                Options for Scanner Speed and Size.
+                                                              (line 102)
+* --full:                                Options for Scanner Speed and Size.
+                                                              (line  97)
+* --header-file:                         Options for Specifying Filenames.
+                                                              (line   6)
+* --help:                                Miscellaneous Options.
+                                                              (line   9)
+* --interactive:                         Options Affecting Scanner Behavior.
+                                                              (line  61)
+* --lex-compat:                          Options Affecting Scanner Behavior.
+                                                              (line  42)
+* --main:                                Code-Level And API Options.
+                                                              (line  95)
+* --meta-ecs:                            Options for Scanner Speed and Size.
+                                                              (line  45)
+* --never-interactive:                   Options Affecting Scanner Behavior.
+                                                              (line 124)
+* --nodefault:                           Debugging Options.   (line  43)
+* --noline:                              Code-Level And API Options.
+                                                              (line  24)
+* --nounistd:                            Code-Level And API Options.
+                                                              (line 105)
+* --nowarn:                              Debugging Options.   (line  55)
+* --option-ansi-definitions:             Code-Level And API Options.
+                                                              (line   6)
+* --option-ansi-prototypes:              Code-Level And API Options.
+                                                              (line   9)
+* --outfile:                             Options for Specifying Filenames.
+                                                              (line  31)
+* --perf-report:                         Debugging Options.   (line  31)
+* --pointer:                             Code-Level And API Options.
+                                                              (line  52)
+* --posix:                               Options Affecting Scanner Behavior.
+                                                              (line 128)
+* --prefix:                              Code-Level And API Options.
+                                                              (line  56)
+* --read:                                Options for Scanner Speed and Size.
+                                                              (line  54)
+* --reentrant:                           Code-Level And API Options.
+                                                              (line  33)
+* --skel:                                Options for Specifying Filenames.
+                                                              (line  41)
+* --stack:                               Options Affecting Scanner Behavior.
+                                                              (line 148)
+* --stdinit:                             Options Affecting Scanner Behavior.
+                                                              (line 152)
+* --stdout:                              Options for Specifying Filenames.
+                                                              (line  37)
+* --tables-file:                         Options for Specifying Filenames.
+                                                              (line  46)
+* --tables-verify:                       Options for Specifying Filenames.
+                                                              (line  51)
+* --trace:                               Debugging Options.   (line  49)
+* --verbose:                             Debugging Options.   (line  58)
+* --version:                             Miscellaneous Options.
+                                                              (line  16)
+* --warn:                                Debugging Options.   (line  66)
+* --yyclass:                             Code-Level And API Options.
+                                                              (line 121)
+* --yylineno:                            Options Affecting Scanner Behavior.
+                                                              (line 161)
+* --yymore:                              Code-Level And API Options.
+                                                              (line 130)
+* --yywrap:                              Options Affecting Scanner Behavior.
+                                                              (line 169)
+* -7:                                    Options Affecting Scanner Behavior.
+                                                              (line  85)
+* -8:                                    Options Affecting Scanner Behavior.
+                                                              (line 104)
+* -B:                                    Options Affecting Scanner Behavior.
+                                                              (line  52)
+* -b:                                    Debugging Options.   (line   6)
+* -C:                                    Options for Scanner Speed and Size.
+                                                              (line  10)
+* -c:                                    Miscellaneous Options.
+                                                              (line   6)
+* -Ca:                                   Options for Scanner Speed and Size.
+                                                              (line  15)
+* -Ce:                                   Options for Scanner Speed and Size.
+                                                              (line  24)
+* -Cf:                                   Options for Scanner Speed and Size.
+                                                              (line  35)
+* -CF:                                   Options for Scanner Speed and Size.
+                                                              (line  40)
+* -Cm:                                   Options for Scanner Speed and Size.
+                                                              (line  45)
+* -Cr:                                   Options for Scanner Speed and Size.
+                                                              (line  54)
+* -d:                                    Debugging Options.   (line  16)
+* -e:                                    Options Affecting Scanner Behavior.
+                                                              (line   6)
+* -f:                                    Options for Scanner Speed and Size.
+                                                              (line  97)
+* -F:                                    Options for Scanner Speed and Size.
+                                                              (line 102)
+* -h:                                    Miscellaneous Options.
+                                                              (line   9)
+* -i:                                    Options Affecting Scanner Behavior.
+                                                              (line  34)
+* -I:                                    Options Affecting Scanner Behavior.
+                                                              (line  61)
+* -l:                                    Options Affecting Scanner Behavior.
+                                                              (line  42)
+* -L:                                    Code-Level And API Options.
+                                                              (line  24)
+* -n:                                    Miscellaneous Options.
+                                                              (line  13)
+* -o:                                    Options for Specifying Filenames.
+                                                              (line  31)
+* -P:                                    Code-Level And API Options.
+                                                              (line  56)
+* -p:                                    Debugging Options.   (line  31)
+* -R:                                    Code-Level And API Options.
+                                                              (line  33)
+* -s:                                    Debugging Options.   (line  43)
+* -t:                                    Options for Specifying Filenames.
+                                                              (line  37)
+* -T:                                    Debugging Options.   (line  49)
+* -v:                                    Debugging Options.   (line  58)
+* -V:                                    Miscellaneous Options.
+                                                              (line  16)
+* -w:                                    Debugging Options.   (line  55)
+* -X:                                    Options Affecting Scanner Behavior.
+                                                              (line 128)
+* 7bit:                                  Options Affecting Scanner Behavior.
+                                                              (line  85)
+* 8bit:                                  Options Affecting Scanner Behavior.
+                                                              (line 104)
+* align:                                 Options for Scanner Speed and Size.
+                                                              (line  15)
+* always-interactive:                    Options Affecting Scanner Behavior.
+                                                              (line 116)
+* ansi-definitions:                      Code-Level And API Options.
+                                                              (line   6)
+* ansi-prototypes:                       Code-Level And API Options.
+                                                              (line   9)
+* array:                                 Code-Level And API Options.
+                                                              (line  49)
+* backup:                                Debugging Options.   (line   6)
+* batch:                                 Options Affecting Scanner Behavior.
+                                                              (line  52)
+* bison-bridge:                          Code-Level And API Options.
+                                                              (line  12)
+* bison-locations:                       Code-Level And API Options.
+                                                              (line  19)
+* bufsize:                               Debugging Options.   (line  71)
+* c++:                                   Code-Level And API Options.
+                                                              (line  45)
+* case-insensitive:                      Options Affecting Scanner Behavior.
+                                                              (line  34)
+* debug:                                 Debugging Options.   (line  16)
+* default:                               Options Affecting Scanner Behavior.
+                                                              (line 113)
+* ecs:                                   Options for Scanner Speed and Size.
+                                                              (line  24)
+* emit:                                  Options Affecting Scanner Behavior.
+                                                              (line   6)
+* fast:                                  Options for Scanner Speed and Size.
+                                                              (line 102)
+* full:                                  Options for Scanner Speed and Size.
+                                                              (line  97)
+* header-file:                           Options for Specifying Filenames.
+                                                              (line   6)
+* interactive:                           Options Affecting Scanner Behavior.
+                                                              (line  61)
+* lex-compat:                            Options Affecting Scanner Behavior.
+                                                              (line  42)
+* main:                                  Code-Level And API Options.
+                                                              (line  95)
+* meta-ecs:                              Options for Scanner Speed and Size.
+                                                              (line  45)
+* nodefault:                             Debugging Options.   (line  43)
+* noline:                                Code-Level And API Options.
+                                                              (line  24)
+* nounistd:                              Code-Level And API Options.
+                                                              (line 105)
+* nowarn:                                Debugging Options.   (line  55)
+* noyyalloc:                             Overriding The Default Memory Management.
+                                                              (line  20)
+* outfile:                               Options for Specifying Filenames.
+                                                              (line  31)
+* perf-report:                           Debugging Options.   (line  31)
+* pointer:                               Code-Level And API Options.
+                                                              (line  52)
+* posix:                                 Options Affecting Scanner Behavior.
+                                                              (line 128)
+* prefix:                                Code-Level And API Options.
+                                                              (line  56)
+* read:                                  Options for Scanner Speed and Size.
+                                                              (line  54)
+* reentrant:                             Code-Level And API Options.
+                                                              (line  33)
+* stack:                                 Options Affecting Scanner Behavior.
+                                                              (line 148)
+* stdinit:                               Options Affecting Scanner Behavior.
+                                                              (line 152)
+* stdout:                                Options for Specifying Filenames.
+                                                              (line  37)
+* tables-file:                           Options for Specifying Filenames.
+                                                              (line  46)
+* tables-verify:                         Options for Specifying Filenames.
+                                                              (line  51)
+* trace:                                 Debugging Options.   (line  49)
+* verbose:                               Debugging Options.   (line  58)
+* warn:                                  Debugging Options.   (line  66)
+* yyclass:                               Code-Level And API Options.
+                                                              (line 121)
+* yylineno:                              Options Affecting Scanner Behavior.
+                                                              (line 161)
+* yymore:                                Code-Level And API Options.
+                                                              (line 130)
+* yyterminate:                           Code-Level And API Options.
+                                                              (line 100)
+* yywrap:                                Options Affecting Scanner Behavior.
+                                                              (line 169)
+

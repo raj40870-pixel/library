@@ -1,0 +1,1 @@
+("9.3" racket ("efe28c0391ed010e20e034a032c39878aa75b8af" "efdf71257d3d2c5ce4ec6f7a730a5ed84862f0d7" . "ec6a03fab0821914ce17040b581396a01b515fd7") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"racket" #"string.rkt") (collects #"raco" #"all-tools.rkt") (collects #"raco" #"command-name.rkt"))

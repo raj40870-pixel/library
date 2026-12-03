@@ -1,0 +1,8 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# This script was created by make-mzscheme-launcher
+
+# {{{ bindir
+bindir="/data/data/com.termux/files/usr/bin"
+# }}} bindir
+
+exec "${bindir}/racket" -N "$0" '-l-' 'raco/main.rkt'  ${1+"$@"}

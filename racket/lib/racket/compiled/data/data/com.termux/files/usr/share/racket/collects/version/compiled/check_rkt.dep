@@ -1,0 +1,1 @@
+("9.3" racket ("e2a84e41ffe3f0375cf64a88e1e24bd6bcc2e9a9" "be193949dac33934578f1e87faac6c4036efd885" . "ce2a30f2e47bf035be55d6a6e326ca2f0647898a") (collects #"net" #"url-connect.rkt") (collects #"net" #"url.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt") (collects #"version" #"utils.rkt"))

@@ -1,0 +1,37 @@
+{
+  "target": "prolog",
+  "displayName": "SWI-Prolog",
+  "runtimeFolder": "prolog",
+  "version": "11.1.1",
+  "arch": "aarch64",
+  "category": "logic",
+  "minAndroidApi": 24,
+  "fileCount": 1634,
+  "extractedSizeBytes": 42292049,
+  "extractedSizeMB": "40.33",
+  "symlinksCount": 70,
+  "primaryExecutable": "bin/swipl",
+  "testCommand": "swipl --version",
+  "compileCommand": null,
+  "runCommand": "swipl -s \"$FILE\"",
+  "environment": {
+    "PATH": "/data/data/com.termux/files/usr/bin:$PATH",
+    "LD_LIBRARY_PATH": "/data/data/com.termux/files/usr/lib",
+    "HOME": "/data/data/com.termux/files/home",
+    "TMPDIR": "/data/data/com.termux/files/usr/tmp"
+  },
+  "dependencies": [
+    "libgmp",
+    "libyaml",
+    "libarchive",
+    "libedit",
+    "openssl",
+    "pcre2",
+    "zlib"
+  ],
+  "downloadUrl": "/downloads/aarch64/prolog-11.1.1-aarch64.tar.gz",
+  "gitInstallCommand": "curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.sh | sh -s prolog",
+  "description": "SWI-Prolog logic programming interpreter.",
+  "status": "stable",
+  "verified": true
+}

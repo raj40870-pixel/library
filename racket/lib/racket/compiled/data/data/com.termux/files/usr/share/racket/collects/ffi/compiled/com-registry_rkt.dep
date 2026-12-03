@@ -1,0 +1,1 @@
+("9.3" racket ("4491996863a3cbb05c7933de2f6721f54e8bbbde" "6b11f2690983fe51ffe2949320bdf59cfbf9fc4e" . "aa23abfca908f861f27bc1c2d6206f8eaf7a680f") (collects #"ffi" #"unsafe" #"private" #"win32.rkt") (collects #"ffi" #"unsafe.rkt") (collects #"ffi" #"winapi.rkt") (collects #"racket" #"base.rkt") (collects #"racket" #"runtime-config.rkt"))
