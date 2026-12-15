@@ -1,3 +1,0 @@
-bin/perlbug -> perlthanks
-include/perl -> ../lib/perl5/5.44.0/aarch64-android/CORE
-lib/libperl.so -> perl5/5.44.0/aarch64-android/CORE/libperl.so
