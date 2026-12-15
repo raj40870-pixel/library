@@ -34,3 +34,4 @@ curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.s
 
 - Full upstream licenses, attribution, byte sizes, and `SHA-256` checksums are documented in **[licenses/THIRD-PARTY-NOTICES.md](licenses/THIRD-PARTY-NOTICES.md)**.
 - Upstream packaging recipes are maintained by the **[Termux Project](https://github.com/termux/termux-packages)**. CodeEditor IDE is an independent project and is not officially affiliated with or endorsed by Termux.
+- **Official Android App (v1.43):** [CodeEditor-IDE](https://github.com/raj40870-pixel/CodeEditor-IDE) · **Contact:** `codeeditor.mobile.ide@gmail.com`
