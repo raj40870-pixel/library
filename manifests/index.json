@@ -146,36 +146,6 @@
       "executable": "bin/python3",
       "manifestUrl": "/api/runtime/web?arch=aarch64"
     },
-    "sqlite": {
-      "target": "sqlite",
-      "displayName": "SQLite 3 (SQL Engine)",
-      "version": "3.54.1-2",
-      "category": "database",
-      "runtimeFolder": "sqlite",
-      "sizeMB": "5.18",
-      "executable": "bin/sqlite3",
-      "manifestUrl": "/api/runtime/sqlite?arch=aarch64"
-    },
-    "postgresql": {
-      "target": "postgresql",
-      "displayName": "PostgreSQL 18 (SQL)",
-      "version": "18.7",
-      "category": "database",
-      "runtimeFolder": "postgresql",
-      "sizeMB": "81.09",
-      "executable": "bin/psql",
-      "manifestUrl": "/api/runtime/postgresql?arch=aarch64"
-    },
-    "mariadb": {
-      "target": "mariadb",
-      "displayName": "MariaDB / MySQL (SQL)",
-      "version": "2:13.1.2-1",
-      "category": "database",
-      "runtimeFolder": "mariadb",
-      "sizeMB": "206.59",
-      "executable": "bin/mariadb",
-      "manifestUrl": "/api/runtime/mariadb?arch=aarch64"
-    },
     "git": {
       "target": "git",
       "displayName": "Git CLI (Version Control)",

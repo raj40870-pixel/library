@@ -1,6 +1,6 @@
 # CodeEditor IDE — Compiler & Toolchain CDN (`aarch64`)
 
-[![Compatible](https://img.shields.io/badge/CodeEditor_IDE-v1.42_%7C_v1.43-blue.svg)](https://github.com/raj40870-pixel/CodeEditor-IDE)
+[![Compatible](https://img.shields.io/badge/CodeEditor_IDE-v1.42_%7C_v1.43.1-blue.svg)](https://github.com/raj40870-pixel/CodeEditor-IDE)
 [![Architecture](https://img.shields.io/badge/Arch-Android_aarch64-green.svg)](https://github.com/raj40870-pixel/library/releases/tag/v1.3.1)
 
 This repository serves as the **official GitHub Releases CDN** for pre-compiled `aarch64` compilers, runtimes, shells, and base userland packages used by **[CodeEditor IDE - Mobile Coding](https://github.com/raj40870-pixel/CodeEditor-IDE)**.
@@ -34,4 +34,4 @@ curl -sL https://raw.githubusercontent.com/raj40870-pixel/library/main/install.s
 
 - Full upstream licenses, attribution, byte sizes, and `SHA-256` checksums are documented in **[licenses/THIRD-PARTY-NOTICES.md](licenses/THIRD-PARTY-NOTICES.md)**.
 - Upstream packaging recipes are maintained by the **[Termux Project](https://github.com/termux/termux-packages)**. CodeEditor IDE is an independent project and is not officially affiliated with or endorsed by Termux.
-- **Official Android App (v1.43):** [CodeEditor-IDE](https://github.com/raj40870-pixel/CodeEditor-IDE) · **Contact:** `codeeditor.mobile.ide@gmail.com`
+- **Official Android App (v1.43.1):** [CodeEditor-IDE](https://github.com/raj40870-pixel/CodeEditor-IDE) · **Contact:** `codeeditor.mobile.ide@gmail.com`
