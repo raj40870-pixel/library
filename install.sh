@@ -22,7 +22,8 @@ fi
 
 case "$LANG_TARGET" in
     c|cpp|c++|clang|g++) LANG_TARGET="c_cpp" ;;
-    js|javascript|ts|typescript) LANG_TARGET="nodejs" ;;
+    js|javascript|ts|typescript|jsx|tsx|react|vite|json) LANG_TARGET="nodejs" ;;
+    css|html|sql|sqlite|sqlite3) LANG_TARGET="python" ;;
     golang) LANG_TARGET="go" ;;
     mono|cs) LANG_TARGET="csharp" ;;
     swipl|swi-prolog) LANG_TARGET="prolog" ;;
