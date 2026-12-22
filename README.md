@@ -9,12 +9,13 @@ All toolchain archives are distributed via **[GitHub Releases (`v1.3.1`)](https:
 
 ---
 
-## 📦 Hosted CDN Packages (`41` Archives on `v1.3.1`)
+## 📦 Hosted CDN Packages (`42` Archives on `v1.3.1`)
 
 - **Base Userland:** `bootstrap-aarch64.zip`, `git.zip`
 - **Core & Systems:** `c_cpp.zip`, `rust.zip`, `go.zip`, `zig.zip`, `nim.zip`, `crystal.zip`, `fortran.zip`, `nasm.zip`, `ldc.zip` (D)
 - **JVM & Mobile:** `java.zip`, `kotlin.zip`, `groovy.zip`, `scala.zip`, `swift.zip`, `dart.zip`
 - **Web, Scripting & Scientific:** `python.zip`, `nodejs.zip`, `deno.zip`, `bun.zip`, `php.zip`, `ruby.zip`, `lua.zip`, `perl.zip`, `tcl.zip`, `gawk.zip`, `octave.zip`
+- **Database:** `sqlite.zip` (`SQLite 3.55.0 aarch64`)
 - **Functional & Classic:** `elixir.zip`, `racket.zip`, `prolog.zip`, `csharp.zip`, `gleam.zip`, `valac.zip`, `gnucobol.zip`, `guile.zip`, `sbcl.zip`, `gforth.zip`
 - **Shells:** `powershell.zip`, `zsh.zip`, `fish.zip`
 
